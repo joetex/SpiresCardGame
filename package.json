@@ -1,0 +1,22 @@
+{
+  "name": "siege-simulator",
+  "version": "1.0.0",
+  "description": "Monte Carlo simulator for Siege: A Tower Duel Card Game",
+  "type": "module",
+  "main": "src/simulate.js",
+  "scripts": {
+    "sim": "node src/simulate.js",
+    "sim:2p": "node src/simulate.js --players 2",
+    "sim:4p": "node src/simulate.js --players 4",
+    "sim:matrix": "node src/simulate.js --matrix",
+    "sim:journey": "node src/simulate.js --journey",
+    "sim:v5": "node src/simulate.js --ruleset v5",
+    "sim:v6": "node src/simulate.js --ruleset v6",
+    "sim:v7": "node src/simulate.js --ruleset v7",
+    "sim:v8": "node src/simulate.js --ruleset v8",
+    "sim:game": "node src/simulate.js --players 2 --games 1 --log",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
