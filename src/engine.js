@@ -36,6 +36,7 @@ export function makeRules(overrides = {}) {
     waves: false,
     waveHand: 7,
     waveStart: 'rotate', // who starts each new wave: 'rotate' | 'trailing' (shortest tower first)
+    waveTie: 'random', // 'trailing' ties: 'random' (coin flip) | 'next' (next in turn order after the last starter)
     // Last stand: when everyone else's hand is empty, the player still holding cards gets one final action, then
     // discards the rest and the wave ends. false = keep taking normal turns | 'attack' = one all-in attack
     // | 'attack-or-build' = an all-in attack or one normal Build.
@@ -224,19 +225,21 @@ export function createGame(rules, bots, rng, log = null) {
     p.tower.push(picks[i]);
     p.foundation = picks[i];
   });
-  // Two-story start: each player then secretly picks a second story (normal stacking rule).
-  if (rules.startStories >= 2) {
-    const seconds = state.players.map((p) => {
+  // Multi-story start: for each extra story, every player secretly picks one card (normal stacking
+  // rule) and they are revealed together.
+  for (let story = 2; story <= rules.startStories; story++) {
+    const picksN = state.players.map((p) => {
       const legal = p.hand.filter((c) => canBuild(p, c) && buildSuit(rules, c));
       return legal.length ? p.bot.chooseOpeningStory(legal, state, p) : null;
     });
     state.players.forEach((p, i) => {
-      if (!seconds[i]) return; // no legal card: start with the Foundation only (rare)
-      removeCard(p.hand, seconds[i]);
-      p.tower.push(seconds[i]);
-      p.stats.maxHeight = 2;
+      if (!picksN[i]) return; // no legal card: this story is skipped (rare)
+      removeCard(p.hand, picksN[i]);
+      p.tower.push(picksN[i]);
+      p.stats.maxHeight = p.tower.length;
     });
   }
+  for (const p of state.players) p.startHeight = p.tower.length;
   // Rulebook: lowest Foundation starts. Options: 'highest', or 'random'.
   const ranks = state.players.map((p) => p.foundation.rank);
   const key = rules.firstPlayerRule === 'highest' ? Math.max(...ranks) : Math.min(...ranks);
@@ -603,7 +606,18 @@ function startWave(state) {
   let starter;
   if (rules.waveStart === 'trailing') {
     const minH = Math.min(...alive.map((x) => x.tower.length));
-    starter = alive.find((x) => x.tower.length === minH).seat;
+    const tied = alive.filter((x) => x.tower.length === minH);
+    if (rules.waveTie === 'next') {
+      // Ties: the tied player who comes first in turn order after the previous wave's starter.
+      const n = state.players.length;
+      for (let i = 1; i <= n; i++) {
+        const x = state.players[(state.waveStarter + i) % n];
+        if (x.alive && x.tower.length === minH) {
+          starter = x.seat;
+          break;
+        }
+      }
+    } else starter = tied[Math.floor(state.rng() * tied.length)].seat; // ties: coin flip / random
   } else {
     starter = state.waveStarter;
     do starter = (starter + 1) % state.players.length;
@@ -651,6 +665,7 @@ export function runGame(rules, bots, rng, log = null) {
       turnOrder: (p.seat - state.firstPlayer + n) % n,
       foundation: p.foundation.rank,
       foundationSuit: p.foundation.suit,
+      startHeight: p.startHeight,
       finalHeight: p.tower.length,
       alive: p.alive,
       won: state.result.winner === p.seat,

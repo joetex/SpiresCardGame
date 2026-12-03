@@ -1,0 +1,245 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F3EEE4; overflow: hidden; font-family: 'Inter', sans-serif; color: #1E2430; }
+
+    .card { position: absolute; width: 6.2em; height: 8.7em; border-radius: 0.6em; background: #fff; border: 1px solid #d6d0c4; box-shadow: 0 0.12em 0.45em rgba(30,36,48,0.22); }
+    .card.red { color: #C62F3A; }
+    .card.black { color: #1B1F2A; }
+    .card .hl { position: absolute; left: -0.45em; top: -0.45em; right: -0.45em; bottom: -0.45em; border: 0.25em solid #F2B705; border-radius: 0.9em; opacity: 0; box-shadow: 0 0 0.8em rgba(242,183,5,0.7); }
+    .card .ix { position: absolute; left: 0.4em; display: flex; align-items: center; gap: 0.12em; font: 700 2em/1 'Outfit', sans-serif; }
+    .card .ix b { font-weight: 700; letter-spacing: -0.04em; }
+    .card .ix svg { width: 0.72em; height: 0.72em; }
+    .card .ix-t { top: 0.3em; }
+    .card .ix-b { bottom: 0.32em; }
+    .card .pip { position: absolute; left: 1.7em; top: 2.75em; width: 2.8em; height: 2.8em; }
+    .card .pip svg { width: 100%; height: 100%; }
+    .card.face .pip { left: 1.45em; top: 2.5em; width: 3.3em; height: 3.3em; border: 0.12em solid currentColor; border-radius: 0.4em; padding: 0.55em; opacity: 0.9; }
+    .card.back { background: #fff; padding: 0.35em; }
+    .card.back .bk { width: 100%; height: 100%; border-radius: 0.35em; background: repeating-linear-gradient(45deg, #3b4a6b 0 0.35em, #50628a 0.35em 0.7em); }
+    .ico { display: inline-block; width: 0.8em; height: 0.8em; vertical-align: -0.06em; }
+    .ico svg { width: 100%; height: 100%; display: block; }
+    .ico.red { color: #C62F3A; } .ico.black { color: #1B1F2A; }
+    .cap { position: absolute; left: 160px; right: 160px; top: 64px; text-align: center; font: 700 58px/1.15 'Outfit', sans-serif; color: #1E2430; }
+    .sub { position: absolute; left: 160px; right: 160px; top: 146px; text-align: center; font: 400 34px/1.3 'Inter', sans-serif; color: #5A5E67; }
+    .sub b { color: #1E2430; }
+    .txt { position: absolute; }
+    .lbl { position: absolute; padding: 10px 20px; border-radius: 14px; background: #1E2430; color: #fff; font: 700 34px/1.1 'Outfit', sans-serif; white-space: nowrap; z-index: 80; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+    .lbl.ok { background: #2F8A4E; } .lbl.bad { background: #C62F3A; } .lbl.A { background: #2C6E9B; } .lbl.B { background: #B3561A; }
+    .lbl .ico.red, .lbl .ico.black { color: #fff; }
+    .mline { position: absolute; left: 520px; width: 880px; text-align: center; z-index: 80; }
+    .mline span { display: inline-block; padding: 10px 22px; border-radius: 14px; color: #fff; font: 700 36px/1.1 'Outfit', sans-serif; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.18); background: #1E2430; }
+    .mline span.ok { background: #2F8A4E; } .mline span.bad { background: #C62F3A; } .mline span.A { background: #2C6E9B; } .mline span.B { background: #B3561A; }
+    .mline .ico.red, .mline .ico.black { color: #fff; }
+    .pname { position: absolute; width: 360px; text-align: center; font: 800 30px/1 'Outfit', sans-serif; letter-spacing: 0.12em; }
+    .pname.A { color: #2C6E9B; } .pname.B { color: #B3561A; }
+    .hcount { position: absolute; width: 240px; text-align: center; font: 800 32px/1 'Outfit', sans-serif; }
+    .hcount.A { color: #2C6E9B; } .hcount.B { color: #B3561A; }
+    .pile { position: absolute; width: 124px; text-align: center; font: 600 20px/1 'Inter', sans-serif; letter-spacing: 0.14em; color: #5A5E67; }
+    .slot { position: absolute; border-radius: 12px; border: 3px dashed #c9c2b4; }
+    .turn { position: absolute; padding: 8px 18px; border-radius: 30px; font: 700 30px/1 'Outfit', sans-serif; color: #fff; z-index: 70; }
+    .turn.A { background: #2C6E9B; } .turn.B { background: #B3561A; }
+    .xmark { position: absolute; font: 900 130px/1 'Outfit', sans-serif; color: #C62F3A; z-index: 90; }
+
+  </style>
+  <div id="root" data-composition-id="waves" data-width="1920" data-height="1080">
+    <div id="waves-A0" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:526px;top:651px;font-size:24px;z-index:10;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>10</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>10</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="waves-A1" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:526px;top:584px;font-size:24px;z-index:11;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>8</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="ix ix-b"><b>8</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div></div>
+    <div id="waves-A2" class="card red face" data-layout-allow-overlap data-layout-allow-occlusion style="left:526px;top:517px;font-size:24px;z-index:12;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>Q</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="ix ix-b"><b>Q</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div></div>
+    <div id="waves-nameA" class="pname A" data-layout-allow-overlap style="left:420px;top:882px;opacity:1">PLAYER A</div>
+    <div id="waves-hA0" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:128px;top:680px;font-size:14px;z-index:5;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hA1" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:162px;top:680px;font-size:14px;z-index:6;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hA2" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:196px;top:680px;font-size:14px;z-index:7;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hA3" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:230px;top:680px;font-size:14px;z-index:8;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hA4" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:264px;top:680px;font-size:14px;z-index:9;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hA5" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:298px;top:680px;font-size:14px;z-index:10;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hA6" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:332px;top:680px;font-size:14px;z-index:11;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hA7" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:366px;top:680px;font-size:14px;z-index:12;opacity:0"><div class="bk"></div></div>
+    <div id="waves-hcA0" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:1">7 cards</div>
+    <div id="waves-hlA" class="pile" data-layout-ignore data-layout-allow-overlap style="left:228px;top:815.8px;opacity:1">HAND</div>
+    <div id="waves-B0" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:1246px;top:651px;font-size:24px;z-index:10;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>9</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="ix ix-b"><b>9</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div></div>
+    <div id="waves-B1" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:1246px;top:584px;font-size:24px;z-index:11;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="waves-B2" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:1246px;top:517px;font-size:24px;z-index:12;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="ix ix-b"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div></div>
+    <div id="waves-nameB" class="pname B" data-layout-allow-overlap style="left:1140px;top:882px;opacity:1">PLAYER B</div>
+    <div id="waves-hB0" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1468px;top:680px;font-size:14px;z-index:5;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hB1" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1502px;top:680px;font-size:14px;z-index:6;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hB2" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1536px;top:680px;font-size:14px;z-index:7;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hB3" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1570px;top:680px;font-size:14px;z-index:8;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hB4" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1604px;top:680px;font-size:14px;z-index:9;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hB5" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1638px;top:680px;font-size:14px;z-index:10;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hB6" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1672px;top:680px;font-size:14px;z-index:11;opacity:1"><div class="bk"></div></div>
+    <div id="waves-hB7" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1706px;top:680px;font-size:14px;z-index:12;opacity:0"><div class="bk"></div></div>
+    <div id="waves-hcB0" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:1">7 cards</div>
+    <div id="waves-hlB" class="pile" data-layout-ignore data-layout-allow-overlap style="left:1568px;top:815.8px;opacity:1">HAND</div>
+    <div class="slot" style="left:972px;top:651px;width:148.8px;height:208.79999999999998px"></div>
+    <div id="waves-draw1" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:803px;top:655px;font-size:24px;z-index:2;opacity:1"><div class="bk"></div></div>
+    <div id="waves-draw2" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:799px;top:651px;font-size:24px;z-index:3;opacity:1"><div class="bk"></div></div>
+    <div id="waves-pl1" class="pile" data-layout-ignore data-layout-allow-overlap style="left:811.4px;top:871.8px;opacity:1">DRAW</div>
+    <div id="waves-pl2" class="pile" data-layout-ignore data-layout-allow-overlap style="left:984.4px;top:871.8px;opacity:1">DISCARD</div>
+    <div id="waves-cap0" class="cap" data-layout-allow-overlap style=";opacity:0">Cards come in <b>waves</b></div>
+    <div id="waves-cap1" class="cap" data-layout-allow-overlap style=";opacity:0">Hands shrink as you play</div>
+    <div id="waves-hcB1" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">6 cards</div>
+    <div id="waves-hcA1" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:0">6 cards</div>
+    <div id="waves-hcB2" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">5 cards</div>
+    <div id="waves-hcA2" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:0">5 cards</div>
+    <div id="waves-hcB3" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">4 cards</div>
+    <div id="waves-hcA3" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:0">4 cards</div>
+    <div id="waves-hcB4" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">3 cards</div>
+    <div id="waves-hcA4" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:0">3 cards</div>
+    <div id="waves-hcA5" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:0">2 cards</div>
+    <div id="waves-hcA6" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:0">1 card</div>
+    <div id="waves-cap2" class="cap" data-layout-allow-overlap style=";opacity:0">A plays their last card…</div>
+    <div id="waves-hcA7" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:0">no cards</div>
+    <div id="waves-last" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:1163px;top:446px;font-size:24px;z-index:60;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>7</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>7</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="waves-m3" class="mline" data-layout-allow-overlap style="top:280px;opacity:0"><span class="ok">7 ≥ 4 → HIT ✓</span></div>
+    <div id="waves-cap4" class="cap" data-layout-allow-overlap style=";opacity:0">A is out of cards: <b>sits out</b></div>
+    <div id="waves-so" class="txt" data-layout-allow-overlap style="left:190px;top:720px;width:200px;text-align:center;font:700 34px/1 Outfit,sans-serif;color:#5A5E67;opacity:0">sits out</div>
+    <div id="waves-cap5" class="cap" data-layout-allow-overlap style=";opacity:0"><b>Last stand:</b> throw everything as one attack</div>
+    <div id="waves-cap6" class="sub" data-layout-allow-overlap style=";opacity:0">(or make one normal Build instead)</div>
+    <div id="waves-turn7" class="turn B" data-layout-allow-overlap style="left:1250px;top:922px;opacity:0">B's turn</div>
+    <div id="waves-hcB5" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">no cards</div>
+    <div id="waves-bl0" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:1488px;top:670px;font-size:14px;z-index:50;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="ix ix-b"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div></div>
+    <div id="waves-bl1" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:1584px;top:670px;font-size:14px;z-index:51;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="waves-bl2" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:1680px;top:670px;font-size:14px;z-index:52;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>2</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="ix ix-b"><b>2</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div></div>
+    <div id="waves-m8" class="mline" data-layout-allow-overlap style="top:280px;opacity:0"><span class="ok">6 + 4 + 2 = 12 ≥ 12 → HIT ✓</span></div>
+    <div id="waves-m9" class="mline" data-layout-allow-overlap style="top:352px;opacity:0"><span class="bad"><span class="ico black"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></span> 12 − 12 = 0 left · stop</span></div>
+    <div id="waves-cap10" class="cap" data-layout-allow-overlap style=";opacity:0">New wave: <b>7 cards each</b></div>
+    <div id="waves-hcA8" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:0">7 cards</div>
+    <div id="waves-hcB6" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">7 cards</div>
+    <div id="waves-cap11" class="cap" data-layout-allow-overlap style=";opacity:0">Shortest tower starts <span style="font-weight:400;color:#5A5E67">(tie: coin flip)</span></div>
+    <div id="waves-m12" class="mline" data-layout-allow-overlap style="top:280px;opacity:0"><span class="">2 stories vs 2 stories → coin flip</span></div>
+    <div id="waves-cap13" class="cap" data-layout-allow-overlap style=";opacity:0">Deck empty? <b>Shuffle the discards.</b></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#waves-cap0',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},0.200);
+    tl.to('#waves-cap0',{opacity:0,duration:0.2,ease:'power2.in'},2.780);
+    tl.fromTo('#waves-cap1',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},3.000);
+    tl.to('#waves-cap1',{opacity:0,duration:0.2,ease:'power2.in'},6.380);
+    tl.to('#waves-hB6',{opacity:0,duration:0.15,ease:'power2.in'},3.300);
+    tl.set('#waves-hcB0',{opacity:0},3.300);
+    tl.fromTo('#waves-hcB1',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},3.300);
+    tl.to('#waves-hA6',{opacity:0,duration:0.15,ease:'power2.in'},3.620);
+    tl.set('#waves-hcA0',{opacity:0},3.620);
+    tl.fromTo('#waves-hcA1',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},3.620);
+    tl.to('#waves-hB5',{opacity:0,duration:0.15,ease:'power2.in'},3.940);
+    tl.set('#waves-hcB1',{opacity:0},3.940);
+    tl.fromTo('#waves-hcB2',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},3.940);
+    tl.to('#waves-hA5',{opacity:0,duration:0.15,ease:'power2.in'},4.260);
+    tl.set('#waves-hcA1',{opacity:0},4.260);
+    tl.fromTo('#waves-hcA2',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},4.260);
+    tl.to('#waves-hB4',{opacity:0,duration:0.15,ease:'power2.in'},4.580);
+    tl.set('#waves-hcB2',{opacity:0},4.580);
+    tl.fromTo('#waves-hcB3',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},4.580);
+    tl.to('#waves-hA4',{opacity:0,duration:0.15,ease:'power2.in'},4.900);
+    tl.set('#waves-hcA2',{opacity:0},4.900);
+    tl.fromTo('#waves-hcA3',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},4.900);
+    tl.to('#waves-hB3',{opacity:0,duration:0.15,ease:'power2.in'},5.220);
+    tl.set('#waves-hcB3',{opacity:0},5.220);
+    tl.fromTo('#waves-hcB4',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},5.220);
+    tl.to('#waves-hA3',{opacity:0,duration:0.15,ease:'power2.in'},5.540);
+    tl.set('#waves-hcA3',{opacity:0},5.540);
+    tl.fromTo('#waves-hcA4',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},5.540);
+    tl.to('#waves-hA2',{opacity:0,duration:0.15,ease:'power2.in'},5.860);
+    tl.set('#waves-hcA4',{opacity:0},5.860);
+    tl.fromTo('#waves-hcA5',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},5.860);
+    tl.to('#waves-hA1',{opacity:0,duration:0.15,ease:'power2.in'},6.180);
+    tl.set('#waves-hcA5',{opacity:0},6.180);
+    tl.fromTo('#waves-hcA6',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},6.180);
+    tl.fromTo('#waves-cap2',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},6.600);
+    tl.to('#waves-cap2',{opacity:0,duration:0.2,ease:'power2.in'},9.180);
+    tl.to('#waves-hA0',{opacity:0,duration:0.15,ease:'power2.in'},7.000);
+    tl.set('#waves-hcA6',{opacity:0},7.000);
+    tl.fromTo('#waves-hcA7',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},7.000);
+    tl.fromTo('#waves-last',{opacity:0,x:-1035,y:234,rotation:-12},{opacity:1,x:0,y:0,rotation:0,duration:0.6,ease:'power3.out',immediateRender:false},7.000);
+    tl.fromTo('#waves-last > .hl',{opacity:0},{opacity:1,duration:0.2},7.600);
+    tl.to('#waves-last > .hl',{opacity:0,duration:0.2},8.800);
+    tl.fromTo('#waves-m3',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},7.700);
+    tl.to('#waves-m3',{opacity:0,duration:0.2,ease:'power2.in'},9.200);
+    tl.to('#waves-B2',{keyframes:[{x:-9,duration:0.05},{x:9,duration:0.07},{x:-6,duration:0.06},{x:0,duration:0.05}]},7.700);
+    tl.set('#waves-B2',{zIndex:33},9.250);
+    tl.to('#waves-B2',{x:-274,y:134,rotation:-4,duration:0.6,ease:'power3.inOut'},8.900);
+    tl.set('#waves-last',{zIndex:34},9.450);
+    tl.to('#waves-last',{x:-191,y:205,rotation:3,duration:0.6,ease:'power3.inOut'},9.100);
+    tl.fromTo('#waves-cap4',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},9.400);
+    tl.to('#waves-cap4',{opacity:0,duration:0.2,ease:'power2.in'},12.380);
+    tl.fromTo('#waves-so',{opacity:0,y:0},{opacity:1,y:0,duration:0.5,ease:'expo.out'},9.800);
+    tl.fromTo('#waves-cap5',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},12.600);
+    tl.to('#waves-cap5',{opacity:0,duration:0.2,ease:'power2.in'},20.380);
+    tl.fromTo('#waves-cap6',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},13.000);
+    tl.to('#waves-cap6',{opacity:0,duration:0.2,ease:'power2.in'},20.380);
+    tl.fromTo('#waves-turn7',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},12.800);
+    tl.to('#waves-turn7',{opacity:0,duration:0.2,ease:'power2.in'},20.000);
+    tl.to('#waves-hB0',{opacity:0,duration:0.15,ease:'power2.in'},13.600);
+    tl.to('#waves-hB1',{opacity:0,duration:0.15,ease:'power2.in'},13.600);
+    tl.to('#waves-hB2',{opacity:0,duration:0.15,ease:'power2.in'},13.600);
+    tl.set('#waves-hcB4',{opacity:0},13.600);
+    tl.fromTo('#waves-hcB5',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},13.600);
+    tl.fromTo('#waves-bl0',{opacity:0,x:0,y:40,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.4,ease:'power3.out',immediateRender:false},13.600);
+    tl.fromTo('#waves-bl1',{opacity:0,x:0,y:40,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.4,ease:'power3.out',immediateRender:false},13.680);
+    tl.fromTo('#waves-bl2',{opacity:0,x:0,y:40,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.4,ease:'power3.out',immediateRender:false},13.760);
+    tl.to('#waves-bl0',{x:-939,y:-224,duration:0.6,ease:'power3.inOut',scale:1.7142857142857142,transformOrigin:'0 0'},14.800);
+    tl.to('#waves-bl1',{x:-985,y:-216,duration:0.6,ease:'power3.inOut',scale:1.7142857142857142,transformOrigin:'0 0'},14.880);
+    tl.to('#waves-bl2',{x:-1031,y:-208,duration:0.6,ease:'power3.inOut',scale:1.7142857142857142,transformOrigin:'0 0'},14.960);
+    tl.fromTo('#waves-bl0 > .hl',{opacity:0},{opacity:1,duration:0.2},15.600);
+    tl.to('#waves-bl0 > .hl',{opacity:0,duration:0.2},18.800);
+    tl.fromTo('#waves-bl1 > .hl',{opacity:0},{opacity:1,duration:0.2},15.600);
+    tl.to('#waves-bl1 > .hl',{opacity:0,duration:0.2},18.800);
+    tl.fromTo('#waves-bl2 > .hl',{opacity:0},{opacity:1,duration:0.2},15.600);
+    tl.to('#waves-bl2 > .hl',{opacity:0,duration:0.2},18.800);
+    tl.fromTo('#waves-A2 > .hl',{opacity:0},{opacity:1,duration:0.2},15.600);
+    tl.to('#waves-A2 > .hl',{opacity:0,duration:0.2},17.400);
+    tl.fromTo('#waves-m8',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},15.800);
+    tl.to('#waves-m8',{opacity:0,duration:0.2,ease:'power2.in'},20.200);
+    tl.to('#waves-A2',{keyframes:[{x:-9,duration:0.05},{x:9,duration:0.07},{x:-6,duration:0.06},{x:0,duration:0.05}]},15.800);
+    tl.set('#waves-A2',{zIndex:35},17.850);
+    tl.to('#waves-A2',{x:446,y:134,rotation:4,duration:0.6,ease:'power3.inOut'},17.500);
+    tl.fromTo('#waves-m9',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},18.000);
+    tl.to('#waves-m9',{opacity:0,duration:0.2,ease:'power2.in'},20.200);
+    tl.set('#waves-bl0',{zIndex:36},19.350);
+    tl.to('#waves-bl0',{x:-516,y:-19,rotation:-4,scale:1.7142857142857142,transformOrigin:'0 0',duration:0.6,ease:'power3.inOut'},19.000);
+    tl.set('#waves-bl1',{zIndex:37},19.470);
+    tl.to('#waves-bl1',{x:-612,y:-19,rotation:0,scale:1.7142857142857142,transformOrigin:'0 0',duration:0.6,ease:'power3.inOut'},19.120);
+    tl.set('#waves-bl2',{zIndex:38},19.590);
+    tl.to('#waves-bl2',{x:-708,y:-19,rotation:4,scale:1.7142857142857142,transformOrigin:'0 0',duration:0.6,ease:'power3.inOut'},19.240);
+    tl.fromTo('#waves-cap10',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},20.600);
+    tl.to('#waves-cap10',{opacity:0,duration:0.2,ease:'power2.in'},24.180);
+    tl.to('#waves-so',{opacity:0,duration:0.2,ease:'power2.in'},20.600);
+    tl.fromTo('#waves-hA0',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.000);
+    tl.fromTo('#waves-hA1',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.060);
+    tl.fromTo('#waves-hA2',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.120);
+    tl.fromTo('#waves-hA3',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.180);
+    tl.fromTo('#waves-hA4',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.240);
+    tl.fromTo('#waves-hA5',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.300);
+    tl.fromTo('#waves-hA6',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.360);
+    tl.set('#waves-hcA7',{opacity:0},21.000);
+    tl.fromTo('#waves-hcA8',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},21.000);
+    tl.fromTo('#waves-hB0',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.100);
+    tl.fromTo('#waves-hB1',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.160);
+    tl.fromTo('#waves-hB2',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.220);
+    tl.fromTo('#waves-hB3',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.280);
+    tl.fromTo('#waves-hB4',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.340);
+    tl.fromTo('#waves-hB5',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.400);
+    tl.fromTo('#waves-hB6',{opacity:0,y:-20},{opacity:1,y:0,duration:0.3,ease:'expo.out',immediateRender:false},21.460);
+    tl.set('#waves-hcB5',{opacity:0},21.100);
+    tl.fromTo('#waves-hcB6',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},21.100);
+    tl.fromTo('#waves-cap11',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},24.400);
+    tl.to('#waves-cap11',{opacity:0,duration:0.2,ease:'power2.in'},28.380);
+    tl.fromTo('#waves-m12',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},24.900);
+    tl.to('#waves-m12',{opacity:0,duration:0.2,ease:'power2.in'},28.400);
+    tl.fromTo('#waves-cap13',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},28.600);
+    tl.to('#waves-last',{x:-364,y:205,rotation:0,duration:0.6,ease:'power3.inOut'},29.000);
+    tl.to('#waves-last',{opacity:0,duration:0.2},29.700);
+    tl.to('#waves-B2',{x:-447,y:134,rotation:0,duration:0.6,ease:'power3.inOut'},29.050);
+    tl.to('#waves-B2',{opacity:0,duration:0.2},29.750);
+    tl.to('#waves-A2',{x:273,y:134,rotation:0,duration:0.6,ease:'power3.inOut'},29.100);
+    tl.to('#waves-A2',{opacity:0,duration:0.2},29.800);
+    tl.to('#waves-bl0',{x:-689,y:-19,rotation:0,duration:0.6,ease:'power3.inOut'},29.150);
+    tl.to('#waves-bl0',{opacity:0,duration:0.2},29.850);
+    tl.to('#waves-bl1',{x:-785,y:-19,rotation:0,duration:0.6,ease:'power3.inOut'},29.200);
+    tl.to('#waves-bl1',{opacity:0,duration:0.2},29.900);
+    tl.to('#waves-bl2',{x:-881,y:-19,rotation:0,duration:0.6,ease:'power3.inOut'},29.250);
+    tl.to('#waves-bl2',{opacity:0,duration:0.2},29.950);
+    tl.set({}, {}, 31.55);
+    window.__timelines["waves"] = tl;
+  </script>
+</template>

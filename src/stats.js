@@ -175,7 +175,7 @@ export function formatReport(a, title) {
       ['Measure', 'Mean', 'Min', 'P10', 'Median', 'P90', 'Max'],
       [
         ['Turns (all players)', a.turns],
-        ['Rounds', a.rounds],
+        ['Turns per player', a.rounds],
         ['Cards left in draw pile', a.pileLeft],
       ].map(([k, d]) => [k, num(d.mean, 1), num(d.min, 1), num(d.p10, 1), num(d.median, 1), num(d.p90, 1), num(d.max, 1)]),
     ),
@@ -225,5 +225,28 @@ export function formatMatrix(names, m, gamesPer) {
     'Row strategy win rate against the column strategy (truces count as non-wins)',
     '='.repeat(72),
     table(['row vs col', ...names, 'overall'], rows),
+  ].join('\n');
+}
+
+/** Waves mode: how many waves games last, overall and by how they ended. */
+export function formatWaves(results) {
+  const n = results.length;
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / (xs.length || 1);
+  const dist = {};
+  const byType = {};
+  for (const r of results) {
+    dist[r.waves] = (dist[r.waves] ?? 0) + 1;
+    (byType[r.type] ??= []).push(r.waves);
+  }
+  const startHeights = results.flatMap((r) => r.players.map((p) => p.startHeight));
+  const hDist = {};
+  for (const h of startHeights) hDist[h] = (hDist[h] ?? 0) + 1;
+  return [
+    '',
+    '## Waves',
+    `Waves per game: mean ${mean(results.map((r) => r.waves)).toFixed(2)} · ` +
+      Object.entries(dist).map(([w, c]) => `${w}: ${pct(c / n)}`).join(' · '),
+    'By how the game ended: ' + Object.entries(byType).map(([t, xs]) => `${t} ${mean(xs).toFixed(2)}`).join(' · '),
+    'Starting tower height: ' + Object.entries(hDist).map(([h, c]) => `${h} stories ${pct(c / startHeights.length)}`).join(' · '),
   ].join('\n');
 }

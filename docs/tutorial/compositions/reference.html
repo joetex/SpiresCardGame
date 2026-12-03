@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F3EEE4; overflow: hidden; font-family: 'Inter', sans-serif; color: #1E2430; }
+
+    .card { position: absolute; width: 6.2em; height: 8.7em; border-radius: 0.6em; background: #fff; border: 1px solid #d6d0c4; box-shadow: 0 0.12em 0.45em rgba(30,36,48,0.22); }
+    .card.red { color: #C62F3A; }
+    .card.black { color: #1B1F2A; }
+    .card .hl { position: absolute; left: -0.45em; top: -0.45em; right: -0.45em; bottom: -0.45em; border: 0.25em solid #F2B705; border-radius: 0.9em; opacity: 0; box-shadow: 0 0 0.8em rgba(242,183,5,0.7); }
+    .card .ix { position: absolute; left: 0.4em; display: flex; align-items: center; gap: 0.12em; font: 700 2em/1 'Outfit', sans-serif; }
+    .card .ix b { font-weight: 700; letter-spacing: -0.04em; }
+    .card .ix svg { width: 0.72em; height: 0.72em; }
+    .card .ix-t { top: 0.3em; }
+    .card .ix-b { bottom: 0.32em; }
+    .card .pip { position: absolute; left: 1.7em; top: 2.75em; width: 2.8em; height: 2.8em; }
+    .card .pip svg { width: 100%; height: 100%; }
+    .card.face .pip { left: 1.45em; top: 2.5em; width: 3.3em; height: 3.3em; border: 0.12em solid currentColor; border-radius: 0.4em; padding: 0.55em; opacity: 0.9; }
+    .card.back { background: #fff; padding: 0.35em; }
+    .card.back .bk { width: 100%; height: 100%; border-radius: 0.35em; background: repeating-linear-gradient(45deg, #3b4a6b 0 0.35em, #50628a 0.35em 0.7em); }
+    .ico { display: inline-block; width: 0.8em; height: 0.8em; vertical-align: -0.06em; }
+    .ico svg { width: 100%; height: 100%; display: block; }
+    .ico.red { color: #C62F3A; } .ico.black { color: #1B1F2A; }
+    .cap { position: absolute; left: 160px; right: 160px; top: 64px; text-align: center; font: 700 58px/1.15 'Outfit', sans-serif; color: #1E2430; }
+    .sub { position: absolute; left: 160px; right: 160px; top: 146px; text-align: center; font: 400 34px/1.3 'Inter', sans-serif; color: #5A5E67; }
+    .sub b { color: #1E2430; }
+    .txt { position: absolute; }
+    .lbl { position: absolute; padding: 10px 20px; border-radius: 14px; background: #1E2430; color: #fff; font: 700 34px/1.1 'Outfit', sans-serif; white-space: nowrap; z-index: 80; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+    .lbl.ok { background: #2F8A4E; } .lbl.bad { background: #C62F3A; } .lbl.A { background: #2C6E9B; } .lbl.B { background: #B3561A; }
+    .lbl .ico.red, .lbl .ico.black { color: #fff; }
+    .mline { position: absolute; left: 520px; width: 880px; text-align: center; z-index: 80; }
+    .mline span { display: inline-block; padding: 10px 22px; border-radius: 14px; color: #fff; font: 700 36px/1.1 'Outfit', sans-serif; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.18); background: #1E2430; }
+    .mline span.ok { background: #2F8A4E; } .mline span.bad { background: #C62F3A; } .mline span.A { background: #2C6E9B; } .mline span.B { background: #B3561A; }
+    .mline .ico.red, .mline .ico.black { color: #fff; }
+    .pname { position: absolute; width: 360px; text-align: center; font: 800 30px/1 'Outfit', sans-serif; letter-spacing: 0.12em; }
+    .pname.A { color: #2C6E9B; } .pname.B { color: #B3561A; }
+    .hcount { position: absolute; width: 240px; text-align: center; font: 800 32px/1 'Outfit', sans-serif; }
+    .hcount.A { color: #2C6E9B; } .hcount.B { color: #B3561A; }
+    .pile { position: absolute; width: 124px; text-align: center; font: 600 20px/1 'Inter', sans-serif; letter-spacing: 0.14em; color: #5A5E67; }
+    .slot { position: absolute; border-radius: 12px; border: 3px dashed #c9c2b4; }
+    .turn { position: absolute; padding: 8px 18px; border-radius: 30px; font: 700 30px/1 'Outfit', sans-serif; color: #fff; z-index: 70; }
+    .turn.A { background: #2C6E9B; } .turn.B { background: #B3561A; }
+    .xmark { position: absolute; font: 900 130px/1 'Outfit', sans-serif; color: #C62F3A; z-index: 90; }
+
+  </style>
+  <div id="root" data-composition-id="reference" data-width="1920" data-height="1080">
+    <div id="reference-cap0" class="cap" data-layout-allow-overlap style=";opacity:0"><b>Spires</b>: Build High, Knock Them Down</div>
+    <div id="reference-cap1" class="sub" data-layout-allow-overlap style=";opacity:0">Quick reference</div>
+    <div id="reference-r0" class="txt" data-layout-allow-overlap style="left:200px;top:205px;width:1520px;height:80px;border-top:2px solid #ddd5c6;padding-top:12px;opacity:0"><div style="position:absolute;left:0;top:0;width:330px;font:800 34px/1.2 Outfit,sans-serif;color:#1E2430">Your turn</div><div style="position:absolute;left:350px;top:0;width:1120px;font:400 32px/1.25 Inter,sans-serif;color:#1E2430">No draw. Build 1–2 cards <b>or</b> attack with 1 card / a pair.</div></div>
+    <div id="reference-r1" class="txt" data-layout-allow-overlap style="left:200px;top:289px;width:1520px;height:80px;border-top:2px solid #ddd5c6;padding-top:12px;opacity:0"><div style="position:absolute;left:0;top:0;width:330px;font:800 34px/1.2 Outfit,sans-serif;color:#1E2430">Stacking</div><div style="position:absolute;left:350px;top:0;width:1120px;font:400 32px/1.25 Inter,sans-serif;color:#1E2430">Each new story ≤ the one below it.</div></div>
+    <div id="reference-r2" class="txt" data-layout-allow-overlap style="left:200px;top:373px;width:1520px;height:80px;border-top:2px solid #ddd5c6;padding-top:12px;opacity:0"><div style="position:absolute;left:0;top:0;width:330px;font:800 34px/1.2 Outfit,sans-serif;color:#1E2430"><span class="ico red"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></span> Hearts</div><div style="position:absolute;left:350px;top:0;width:1120px;font:400 32px/1.25 Inter,sans-serif;color:#1E2430">Ignore the stacking rule when built.</div></div>
+    <div id="reference-r3" class="txt" data-layout-allow-overlap style="left:200px;top:457px;width:1520px;height:80px;border-top:2px solid #ddd5c6;padding-top:12px;opacity:0"><div style="position:absolute;left:0;top:0;width:330px;font:800 34px/1.2 Outfit,sans-serif;color:#1E2430"><span class="ico red"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></span> Diamonds</div><div style="position:absolute;left:350px;top:0;width:1120px;font:400 32px/1.25 Inter,sans-serif;color:#1E2430">Draw 1 card when built.</div></div>
+    <div id="reference-r4" class="txt" data-layout-allow-overlap style="left:200px;top:541px;width:1520px;height:80px;border-top:2px solid #ddd5c6;padding-top:12px;opacity:0"><div style="position:absolute;left:0;top:0;width:330px;font:800 34px/1.2 Outfit,sans-serif;color:#1E2430"><span class="ico black"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></span> Spades</div><div style="position:absolute;left:350px;top:0;width:1120px;font:400 32px/1.25 Inter,sans-serif;color:#1E2430">Leftover attack damage carries down.</div></div>
+    <div id="reference-r5" class="txt" data-layout-allow-overlap style="left:200px;top:625px;width:1520px;height:80px;border-top:2px solid #ddd5c6;padding-top:12px;opacity:0"><div style="position:absolute;left:0;top:0;width:330px;font:800 34px/1.2 Outfit,sans-serif;color:#1E2430">Aces</div><div style="position:absolute;left:350px;top:0;width:1120px;font:400 32px/1.25 Inter,sans-serif;color:#1E2430">Destroy a J, Q or K they attack.</div></div>
+    <div id="reference-r6" class="txt" data-layout-allow-overlap style="left:200px;top:709px;width:1520px;height:80px;border-top:2px solid #ddd5c6;padding-top:12px;opacity:0"><div style="position:absolute;left:0;top:0;width:330px;font:800 34px/1.2 Outfit,sans-serif;color:#1E2430"><span class="ico black"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></span> Clubs</div><div style="position:absolute;left:350px;top:0;width:1120px;font:400 32px/1.25 Inter,sans-serif;color:#1E2430">No power.</div></div>
+    <div id="reference-r7" class="txt" data-layout-allow-overlap style="left:200px;top:793px;width:1520px;height:80px;border-top:2px solid #ddd5c6;padding-top:12px;opacity:0"><div style="position:absolute;left:0;top:0;width:330px;font:800 34px/1.2 Outfit,sans-serif;color:#1E2430">Out of cards</div><div style="position:absolute;left:350px;top:0;width:1120px;font:400 32px/1.25 Inter,sans-serif;color:#1E2430">Sit out. Last player: all-in attack or one Build. New wave of 7; shortest tower starts.</div></div>
+    <div id="reference-r8" class="txt" data-layout-allow-overlap style="left:200px;top:877px;width:1520px;height:80px;border-top:2px solid #ddd5c6;padding-top:12px;opacity:0"><div style="position:absolute;left:0;top:0;width:330px;font:800 34px/1.2 Outfit,sans-serif;color:#1E2430">Win</div><div style="position:absolute;left:350px;top:0;width:1120px;font:400 32px/1.25 Inter,sans-serif;color:#1E2430">10 stories (8 with 3–4 players), or topple the last opponent.</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#reference-cap0',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},0.200);
+    tl.fromTo('#reference-cap1',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},0.500);
+    tl.fromTo('#reference-r0',{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:'expo.out'},0.600);
+    tl.fromTo('#reference-r1',{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:'expo.out'},0.720);
+    tl.fromTo('#reference-r2',{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:'expo.out'},0.840);
+    tl.fromTo('#reference-r3',{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:'expo.out'},0.960);
+    tl.fromTo('#reference-r4',{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.080);
+    tl.fromTo('#reference-r5',{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.200);
+    tl.fromTo('#reference-r6',{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.320);
+    tl.fromTo('#reference-r7',{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.440);
+    tl.fromTo('#reference-r8',{opacity:0,y:12},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.560);
+    tl.set({}, {}, 9.95);
+    window.__timelines["reference"] = tl;
+  </script>
+</template>
