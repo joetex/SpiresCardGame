@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { makeRules, runGame } from './engine.js';
 import { makeBot, STRATEGIES } from './bots.js';
 import { mulberry32 } from './rng.js';
-import { aggregate, formatReport, formatMatrix, table } from './stats.js';
+import { aggregate, formatReport, formatMatrix, table, formatWaves } from './stats.js';
 import { evaluate, skillGap } from './evaluate.js';
 import { RULESETS, ALTERNATIVES, getRuleset } from './rulesets.js';
 import { analyzeDynamics, formatDynamics } from './dynamics.js';
@@ -11,7 +11,7 @@ import { analyzeEconomy, formatEconomy } from './economy.js';
 
 const pct = (x) => (100 * x).toFixed(1) + '%';
 
-const HELP = `Siege simulator
+const HELP = `Spires simulator
 
 Usage: node src/simulate.js [options]
 
@@ -25,12 +25,15 @@ Rules
   --ruleset <id>           Start from a named version: ${RULESETS.map((r) => r.id).join(', ')} (default v0 = as written).
   --variant <name>         standard (7 stories) | skirmish (5) | long (9 + one reshuffle).
   --target <n>             Stories needed to win.
-  --start-stories <1|2>    2 = two-story start.
+  --start-stories <n>      Stories each tower starts with (Foundation included).
   --build <1|2>            Most cards one Build may place.
   --strict                 Ties miss: an attack must be strictly higher than its target.
   --foundation-rule <r>    exposed | after-build | catapult-only | fortified.
   --grace <n>              No attacks during the first n rounds.
   --first <rule>           Who starts: lowest | highest | random Foundation.
+  --reshuffles <n|unlimited>  Times the discard pile is shuffled into a new draw pile when it runs out
+                           (rulebook: 0; long-game variant: 1).
+  --wave-hand <n>          Waves mode: cards dealt per wave (default 7).
   --ffa <win|eliminate>    3-4 players: does a topple win the game, or eliminate that player?
   --decks <n>              Override deck count (default: 1, or 2 for 4 players).
 
@@ -85,6 +88,8 @@ function rulesFor(players, extra = {}) {
     graceRounds: num('grace'),
     firstPlayerRule: args.first,
     ffaTopple: args.ffa,
+    waveHand: num('wave-hand'),
+    reshuffles: args.reshuffles === 'unlimited' ? Infinity : num('reshuffles'),
   };
   // Drop unset flags so they don't overwrite the ruleset with undefined.
   const set = Object.fromEntries(Object.entries(flags).filter(([, v]) => v !== undefined));
@@ -110,7 +115,8 @@ function runConfig(players) {
   const { rules, results } = simulate(players, strategies);
   const agg = aggregate(results, rules);
   const label = `${players} players, ${rules.decks} deck(s) — ruleset ${ruleset.id} (${ruleset.name}) — bots: ${strategies.join(', ')}`;
-  console.log('\n' + formatReport(agg, `SIEGE: ${label}`));
+  console.log('\n' + formatReport(agg, `SPIRES: ${label}`));
+  if (rules.waves) console.log(formatWaves(results));
   const dyn = analyzeDynamics(results, rules);
   console.log(formatDynamics(dyn, rules));
   agg.dynamics = dyn;

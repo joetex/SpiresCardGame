@@ -1,5 +1,5 @@
 /**
- * The versions of Siege, in the order they were tried while balancing.
+ * The versions of Spires, in the order they were tried while balancing.
  * Each version lists the rule overrides for 2-player and 4-player games
  * (anything not listed is the original rulebook).
  * Use one with: node src/simulate.js --ruleset v4
@@ -47,7 +47,7 @@ export const RULESETS = [
   },
   {
     id: 'v5',
-    name: 'Remove Walls and Scrap (recommended)',
+    name: 'Remove Walls and Scrap',
     change: 'Delete the Raise a Wall and Scrap actions. Clubs are ordinary cards.',
     why: 'Together they were chosen on 1% of turns. Bots pushed to Wall more often lost more (41% at an 18% Wall rate), and even with a large bonus for scrapping a bot barely scrapped and still won 50%. Removing both changes no balance number, and the rules get shorter.',
     2: { startStories: 2, buildCount: 2, targetHeight: 8, walls: false, scrap: false },
@@ -76,6 +76,38 @@ export const RULESETS = [
     why: 'A clear colour theme. It is the most dynamic of the defence variants (2.5 lead changes per 2p game, close to v5) and gives perfectly even 4p seats. Supported attacks are essential: without them towers win 97–100% of games.',
     2: { startStories: 2, buildCount: 2, targetHeight: 8, walls: false, scrap: false, defenseSuits: ['H', 'D'], defenseCanBuild: true, parry: true, parrySuit: 'H', riposte: 'D', supportAttack: 'half' },
     4: { startStories: 2, buildCount: 2, ffaTopple: 'eliminate', firstPlayerRule: 'highest', walls: false, scrap: false, defenseSuits: ['H', 'D'], defenseCanBuild: true, parry: true, parrySuit: 'H', riposte: 'D', supportAttack: 'half', targetHeight: 9 },
+  },
+  {
+    id: 'v9',
+    name: 'Waves (experimental)',
+    change: 'v5, but no draw each turn. Everyone is dealt up to 7 cards per wave; players with empty hands sit out until every hand is empty, then the next wave is dealt. The shortest tower starts each wave. When everyone else is out, the last player with cards makes one all-in attack (every card combined) or one Build, then discards the rest. 3–4 players: random first player.',
+    why: 'More comebacks (the winner was behind in 84% of 2p games vs 69%) and more lead changes (3.7 vs 2.8), with fair seats. A shortest-tower-first start is essential: rotating the start gives the second player 61%.',
+    2: { startStories: 2, buildCount: 2, targetHeight: 8, walls: false, scrap: false, waves: true, waveStart: 'trailing', lastStand: 'attack-or-build' },
+    4: { startStories: 2, buildCount: 2, ffaTopple: 'eliminate', firstPlayerRule: 'random', walls: false, scrap: false, waves: true, waveStart: 'trailing', lastStand: 'attack-or-build' },
+  },
+  {
+    id: 'v10',
+    name: 'Waves + red castle (experimental)',
+    change: 'v8 played in waves (as v9), plus Guard: instead of acting you may pass and keep your cards to defend; if everyone holding cards guards in a row, the wave ends.',
+    why: 'Waves turn each hand into a budget for attack, build and defence. Defence is possible more often than in v8 (34% of attacks vs 23%), the lead changes more (3.2 vs 2.4 in 2p), and seats stay fair.',
+    2: { startStories: 2, buildCount: 2, targetHeight: 8, walls: false, scrap: false, defenseSuits: ['H', 'D'], defenseCanBuild: true, parry: true, parrySuit: 'H', riposte: 'D', supportAttack: 'half', waves: true, waveStart: 'trailing', guard: true, lastStand: 'attack-or-build' },
+    4: { startStories: 2, buildCount: 2, ffaTopple: 'eliminate', firstPlayerRule: 'random', walls: false, scrap: false, defenseSuits: ['H', 'D'], defenseCanBuild: true, parry: true, parrySuit: 'H', riposte: 'D', supportAttack: 'half', targetHeight: 9, waves: true, waveStart: 'trailing', guard: true, lastStand: 'attack-or-build' },
+  },
+  {
+    id: 'v11',
+    name: 'Waves, endless deck (experimental)',
+    change: 'v9, but when the draw pile runs out, shuffle the discard pile to make a new one, as often as needed. The game only ends by raising a tower or toppling a Foundation.',
+    why: 'Removes deck-outs and truces entirely (v9: 27% of 2p games ended on a deck-out). Seats stay fair, toppling becomes more common (30% in 2p) and the lead changes more often (4.7 vs 3.8). No game failed to finish, but about 1 game in 10 runs past 22 rounds.',
+    2: { startStories: 2, buildCount: 2, targetHeight: 8, walls: false, scrap: false, waves: true, waveStart: 'trailing', lastStand: 'attack-or-build', reshuffles: Infinity },
+    4: { startStories: 2, buildCount: 2, ffaTopple: 'eliminate', firstPlayerRule: 'random', walls: false, scrap: false, waves: true, waveStart: 'trailing', lastStand: 'attack-or-build', reshuffles: Infinity },
+  },
+  {
+    id: 'v12',
+    name: 'Tall towers, endless deck (current rules)',
+    change: 'v11, but deal 10 cards and place a Foundation plus two stories (a 3-story start), so the first wave is 7 cards like every other wave. A tower needs 10 stories to win.',
+    why: 'Designed for longer games: a taller start and a much taller target, with the endless deck so there are no deck-outs.',
+    2: { startStories: 3, startHand: 8, buildCount: 2, targetHeight: 10, walls: false, scrap: false, waves: true, waveStart: 'trailing', lastStand: 'attack-or-build', reshuffles: Infinity },
+    4: { startStories: 3, startHand: 8, buildCount: 2, targetHeight: 10, ffaTopple: 'eliminate', firstPlayerRule: 'random', walls: false, scrap: false, waves: true, waveStart: 'trailing', lastStand: 'attack-or-build', reshuffles: Infinity },
   },
 ];
 

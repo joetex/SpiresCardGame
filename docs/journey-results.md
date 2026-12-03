@@ -10,10 +10,14 @@ Bots: balanced · 20,000 games per row · seed 12345
 | **v2** Free-for-all: a topple eliminates | 0.6% | 46 / 54% | 0.2% | 80.8% | 18.7% | 0.3% / 0.0% | 5.5 | 99.1% |
 | **v3** Build up to two cards | 0.5% | 59 / 41% | 72.9% | 17.7% | 9.4% | 0.1% / 0.0% | 6.0 | 99.0% |
 | **v4** Seat balance | 0.5% | 47 / 52% | 59.6% | 19.0% | 21.2% | 0.1% / 0.0% | 9.5 | 99.2% |
-| **v5** Remove Walls and Scrap (recommended) | 0.5% | 47 / 53% | 60.0% | 19.2% | 20.7% | 0.1% / 0.0% | 9.5 | 96.7% |
+| **v5** Remove Walls and Scrap | 0.5% | 47 / 53% | 60.0% | 19.2% | 20.7% | 0.1% / 0.0% | 9.5 | 96.7% |
 | **v6** Clubs parry (experimental) | 0.2% | 50 / 50% | 80.9% | 7.2% | 11.9% | 0.1% / 0.0% | 7.0 | 95.8% |
 | **v7** Any card + black defence (experimental) | 0.4% | 48 / 52% | 70.7% | 13.4% | 15.8% | 0.1% / 0.0% | 7.0 | 95.9% |
 | **v8** Red castle, black weapons (experimental) | 0.1% | 49 / 51% | 79.8% | 8.5% | 11.6% | 0.1% / 0.0% | 7.0 | 90.9% |
+| **v9** Waves (experimental) | 0.5% | 47 / 53% | 48.5% | 24.3% | 26.8% | 0.4% / 0.0% | 10.0 | 94.2% |
+| **v10** Waves + red castle (experimental) | 0.2% | 51 / 48% | 78.3% | 6.5% | 15.0% | 0.1% / 0.0% | 7.0 | 96.5% |
+| **v11** Waves, endless deck (experimental) | 0.5% | 48 / 52% | 70.1% | 29.9% | 0.0% | 0.0% / 0.0% | 10.0 | 95.7% |
+| **v12** Tall towers, endless deck (current rules) | 0.0% | 49 / 51% | 80.4% | 19.6% | 0.0% | 0.0% / 0.0% | 15.0 | 97.0% |
 
 Fair seat win rate: 50.0%.
 
@@ -26,10 +30,14 @@ Fair seat win rate: 50.0%.
 | **v2** Free-for-all: a topple eliminates | 0.0% | 13 / 30 / 28 / 29% | 3.2% | 74.0% | 22.4% | 0.5% / 0.0% | 8.3 |
 | **v3** Build up to two cards | 0.0% | 14 / 29 / 28 / 28% | 74.1% | 4.7% | 20.8% | 0.4% / 0.0% | 8.8 |
 | **v4** Seat balance | 0.0% | 27 / 23 / 25 / 25% | 74.2% | 4.5% | 20.8% | 0.5% / 0.0% | 8.8 |
-| **v5** Remove Walls and Scrap (recommended) | 0.0% | 27 / 23 / 24 / 24% | 73.8% | 4.7% | 21.1% | 0.4% / 0.0% | 8.8 |
+| **v5** Remove Walls and Scrap | 0.0% | 27 / 23 / 24 / 24% | 73.8% | 4.7% | 21.1% | 0.4% / 0.0% | 8.8 |
 | **v6** Clubs parry (experimental) | 0.0% | 23 / 25 / 26 / 25% | 85.2% | 0.6% | 14.0% | 0.2% / 0.0% | 6.0 |
 | **v7** Any card + black defence (experimental) | 0.0% | 23 / 25 / 25 / 26% | 72.5% | 2.0% | 25.2% | 0.2% / 0.0% | 8.3 |
 | **v8** Red castle, black weapons (experimental) | 0.0% | 24 / 25 / 25 / 26% | 85.9% | 0.4% | 13.5% | 0.2% / 0.0% | 7.8 |
+| **v9** Waves (experimental) | 0.0% | 25 / 24 / 25 / 26% | 67.4% | 9.0% | 22.9% | 0.7% / 0.0% | 9.0 |
+| **v10** Waves + red castle (experimental) | 0.0% | 25 / 24 / 25 / 26% | 84.0% | 0.4% | 15.2% | 0.3% / 0.0% | 7.5 |
+| **v11** Waves, endless deck (experimental) | 0.0% | 25 / 25 / 25 / 25% | 87.0% | 13.0% | 0.0% | 0.0% / 0.0% | 9.3 |
+| **v12** Tall towers, endless deck (current rules) | 0.0% | 25 / 24 / 26 / 25% | 97.0% | 2.9% | 0.0% | 0.0% / 0.1% | 28.8 |
 
 Fair seat win rate: 25.0%.
 

@@ -1,6 +1,6 @@
-# Balancing Siege: from the rulebook to v5
+# Balancing Spires: every experiment, with the numbers
 
-The original rules of *Siege: A Tower Duel Card Game* almost always ended on the first turn, and one of the two win conditions never came up. Four rule changes, each tested over 20,000 simulated games, give a game (v4) where every seat wins about equally often, games last 9–10 rounds, and you can win by raising the tower, toppling a Foundation, or holding out to deck-out. v5 then removes the two actions nobody used (Raise a Wall and Scrap) without changing any of these numbers.
+This is the detailed record of every balance experiment on *Spires: Build High, Knock Them Down*. For the story in brief, see [DESIGN.md](DESIGN.md). The original rules almost always ended on the first turn, and one of the two win conditions never came up. Four rule changes, each tested over 20,000 simulated games, give a game (v4) where every seat wins about equally often, games last 9–10 rounds, and you can win by raising the tower, toppling a Foundation, or holding out to deck-out. v5 then removes the two actions nobody used (Raise a Wall and Scrap) without changing any of these numbers.
 
 | | 2 players, rules as written | **2 players, v4** | 4 players, rules as written | **4 players, v4** |
 | --- | ---: | ---: | ---: | ---: |
@@ -255,9 +255,173 @@ Fair is 50% with 2 players and 25% with 4.
 
 More cards per turn means faster towers, and that hands the race back to the first player. Any big income boost would need the seat balance retuned (for example a taller target, or a different start order). **"Draw 1 after you defend"** is the only fix that leaves balance intact. It cuts empty-hand attacks by about a third, and it makes defending cost a tempo rather than a card. It's a good candidate to add to v7 or v8. The rule options are `drawPerTurn`, `refillTo` and `defendDraw`.
 
+## Waves: deal hands instead of drawing each turn
+
+**The idea.** There's no draw at the start of each turn. Everyone is dealt up to 7 cards, and those cards are a budget for the whole wave: attack, build or defend. A player with an empty hand sits out (and can't defend) until every hand is empty. Then everyone is dealt up to 7 again. Diamonds still draw a bonus card. If the pile can't deal anyone a card, the game goes to deck-out. A player holding cards they can't use must discard one, so every wave ends.
+
+**Options tested** (6,000 games each):
+- **Who starts each wave:** rotate, or the player with the shortest tower.
+- **Guard:** instead of acting, pass and keep your cards to defend. If everyone holding cards guards in a row, the wave ends and leftover hands are discarded.
+- **Last stand:** when everyone else is out of cards, the remaining player either keeps taking normal turns, makes one **all-in attack** combining every card left, or chooses between the all-in attack and one normal Build. Either last-stand option ends the wave.
+
+| 2 players | Seats | Tower / topple / deck-out | Lead changes | Winner was behind |
+| --- | ---: | ---: | ---: | ---: |
+| v5, draw each turn | 47 / 53% | 60 / 19 / 21% | 2.8 | 68% |
+| v5 + waves, rotate start | **38 / 61%** | 62 / 25 / 13% | 2.6 | 87% |
+| v5 + waves, shortest tower starts | 45 / 55% | 55 / 22 / 23% | 3.6 | 85% |
+| …+ last stand: all-in attack | 49 / 51% | 43 / 28 / 29% | 3.9 | 82% |
+| **…+ last stand: all-in attack or Build (v9)** | 48 / 52% | 49 / 24 / 26% | 3.7 | 84% |
+
+- **The shortest-tower-first start is essential.** Rotating the start hands the second player 61% in 2p.
+- **Last stand:** the all-in attack adds topples and deck-outs. Allowing a Build instead keeps more towers alive, fixes the seats just as well, and cuts attacks on empty hands. In v7 and v8 the three last-stand options play almost the same.
+- **Guard** is used on about 5% of turns, only with defence rules. It barely moves balance, but it rewards skill: a random bot wins only 2% against `balanced`, instead of 4–9%.
+- **4 players:** "highest Foundation first" leaves seat 1 at 29–33%, and "lowest first" leaves it at 15–18%. **A random first player** gives 24–26% for every seat.
+
+**The two wave rule sets** (20,000 games each):
+
+| | v5 | **v9 Waves** | v8 | **v10 Waves + red castle** |
+| --- | ---: | ---: | ---: | ---: |
+| Seats, 2p | 47 / 53% | 47 / 53% | 49 / 51% | 51 / 49% |
+| Seats, 4p | 28 / 24 / 24 / 24% | 25 / 24 / 24 / 26% | 24 / 25 / 25 / 26% | 26 / 25 / 24 / 25% |
+| Tower / topple / deck-out, 2p | 60 / 19 / 21% | 48 / 25 / 27% | 80 / 9 / 12% | 78 / 7 / 15% |
+| Last player standing, 4p | 5% | 9% | 0.4% | 0.5% |
+| Lead changes per game, 2p / 4p | 2.8 / 7.7 | **3.8 / 8.4** | 2.5 / 4.7 | 3.1 / 5.3 |
+| Winner was behind at some point, 2p | 69% | **84%** | 70% | 79% |
+| Leader after round 2 goes on to win, 2p | 71% | **63%** | 75% | 66% |
+| Defender could parry or riposte | — | — | 23% | 35% |
+| Median rounds, 2p | 9.5 | 10.0 | 7.0 | 7.0 |
+
+**What waves do.**
+- **Waves are the biggest boost to swinginess so far.** Being ahead early matters less, comebacks are the norm, and in v9 the three ways to win are the most evenly split of any version.
+- **When a player runs out of cards,** the rest of the wave is the opponent's: they attack and build with no response possible.
+- **In v10,** defence is possible more often than in v8, because a hand isn't drained one card per turn.
+- **The costs:** deck-outs rise to 27% in v9 (2p), and in v10 tower wins still dominate (78%).
+- **A whole game is about 2.5 waves** with 2 players and 3 with 4, because the deck can only deal that many hands.
+
+**v9 with a three-story start** (deal 8, place the Foundation and two stories, keep 5; `--start-stories 3`). 10,000 games each:
+
+| | Seats | Tower / topple / deck-out | Waves per game | Lead changes | Winner was behind | Leader after round 2 wins |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2p, 2-story start, target 8 (v9) | 46 / 53% | 48 / 25 / 27% | 2.73 | 3.8 | 85% | 62% |
+| 2p, 3-story start, target 8 | 48 / 52% | 58 / 15 / 27% | 2.62 | 3.7 | 82% | 69% |
+| 2p, 3-story start, target 9 | 47 / 53% | 44 / 15 / 41% | 2.87 | 4.3 | 87% | 67% |
+| 4p, 2-story start, target 7 (v9) | 25 / 24 / 24 / 26% | 67 / 9 / 23% | 2.92 | 8.4 | 97% | 44% |
+| 4p, 3-story start, target 6 | 25 / 23 / 24 / 28% | 85 / 5 / 10% | 2.15 | 7.3 | 96% | 43% |
+| 4p, 3-story start, target 7 | 24 / 24 / 26 / 26% | 62 / 4 / 34% | 2.91 | 12.3 | 99% | 35% |
+
+- **2 players:** a taller start protects the Foundation, so topples fall from 25% to 15% and tower wins rise. Seats are about the same, deck-outs don't change, and an early lead counts for a little more. A taller target only adds deck-outs.
+- **4 players:** at target 7, deck-outs rise to a third of games (setup takes 4 more cards from the pile) and eliminations fall to 4%. At target 6, deck-outs drop to 10%, but towers win 85% and a game lasts only about 2 waves.
+- **Verdict:** a three-story start doesn't solve v9's deck-out problem and weakens toppling. The two-story start remains the better choice.
+
+**v9 with smaller waves** (`--wave-hand`). 20,000 games each:
+
+| Cards per wave | Seats, 2p | Tower / topple / deck-out, 2p | Waves per game, 2p / 4p | Lead changes, 2p / 4p | Attacks on empty hands, 2p |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 | 47 / 52% | 50 / 20 / 29% | 3.23 / 3.50 | 3.9 / 8.6 | 18% |
+| 6 | 48 / 52% | 48 / 22 / 30% | 2.90 / 3.17 | 3.8 / 8.5 | 16% |
+| 7 (v9) | 47 / 53% | 48 / 25 / 27% | 2.73 / 2.92 | 3.8 / 8.4 | 15% |
+
+Wave size changes the rhythm (more, shorter waves) but hardly the balance. Seats, comebacks and how often the early leader wins stay the same. Smaller waves mean slightly fewer topples, since there are fewer cards for a big pair or Spade attack, and slightly more turns with an empty hand. Deck-outs don't fall, because the deck runs out after the same number of cards whatever the hand size. The deck-out rate is set by the deck size and the target height, not by how the cards are dealt.
+
+## Endless deck: reshuffle the discards instead of a deck-out (v11)
+
+**Rule.** When the draw pile runs out, shuffle the discard pile to form a new draw pile, as many times as needed (the original rulebook's long-game variant does this once). With no deck-out, the game only ends when a tower is raised or a Foundation is toppled. The risk is games that never end, which the 1,000-turn "cannot finish" cap would catch.
+
+| 20,000 games each | Seats | Tower / topple / deck-out | Truce / cannot finish | Rounds: median / 90th percentile / longest | Lead changes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| v5, 2p | 47 / 53% | 60 / 19 / 21% | 0.1% / 0% | 9.5 / 16 / 18 | 2.8 |
+| v5 + endless deck, 2p | 47 / 54% | 77 / 23 / 0% | 0% / 0% | 9.0 / 22 / 100 | 3.0 |
+| v9, 2p | 47 / 53% | 48 / 25 / 27% | 0.4% / 0% | 10.0 / 16 / 19 | 3.8 |
+| **v11 (v9 + endless deck), 2p** | 48 / 52% | **70 / 30 / 0%** | **0% / 0%** | 10.0 / 23 / 96 | **4.7** |
+| v9, 4p | 25 / 24 / 24 / 26% | 67 / 9 / 24% | 0.5% / 0% | 9.0 / 16 / 18 | 8.4 |
+| **v11, 4p** | 25 / 25 / 24 / 25% | **87 / 14 / 0%** | **0% / 0%** | 9.0 / 22 / 72 | **10.1** |
+
+- **Every game finishes.** Not one of 120,000 games hit the turn cap, and truces disappear.
+- **The games that used to deck out now play on to a real ending,** and toppling gains the most (25% → 30% in 2p, 9% → 14% last-standing in 4p). Seats stay fair, and the lead changes more often.
+- **The typical game is unchanged** (median 10 rounds), because only the 20–30% of games that would have decked out ever reshuffle. Those games run long: about 1 in 10 goes past 22 rounds, and the very longest go 70–120 rounds. A real table might want a backstop for them, such as "after the second reshuffle, the next deck-out ends the game as usual".
+- **With 5-card waves** it behaves the same (75 / 25 / 0% in 2p, 3.9 waves per game).
+
+**Verdict:** this fixes v9's biggest weakness and is the most decisive version so far. It's the best candidate for a playtest, with a backstop for the rare marathon game.
+
+### More waves per game
+
+v11 averages about 3 waves. Two levers add more: **smaller waves** (more re-deals in a game of the same length) and a **taller target** (longer games). With the endless deck, a taller target no longer causes deck-outs. Seats stayed fair (47–48 / 52–53% in 2p, 24–27% in 4p) in every combination, and no game failed to finish. 8,000 games each:
+
+| 2 players | Waves per game (median, 90th percentile) | Tower / topple | Rounds: median / 90th percentile | Games over 30 rounds | Lead changes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 7 cards, target 8 (v11) | 3.1 (3, 5) | 69 / 31% | 10 / 24 | 5% | 4.8 |
+| 5 cards, target 8 | 3.9 (3, 7) | 75 / 25% | 11 / 26 | 6% | 5.0 |
+| **4 cards, target 8** | **4.7 (4, 9)** | 79 / 21% | 11.5 / 27 | 7% | 5.0 |
+| 5 cards, target 9 | 4.5 (4, 8) | 74 / 26% | 13 / 31 | 10% | 5.7 |
+| 4 cards, target 9 | 5.6 (5, 11) | 77 / 23% | 13.5 / 34 | 13% | 5.8 |
+| 4 cards, target 10 | 6.8 (5, 13) | 74 / 26% | 16.5 / 40 | 19% | 6.9 |
+
+| 4 players | Waves per game (median, 90th percentile) | Tower / last standing | Rounds: median / 90th percentile | Games over 30 rounds | Lead changes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 7 cards, target 7 (v11) | 3.4 (3, 6) | 87 / 13% | 9.3 / 21 | 3% | 10.2 |
+| 5 cards, target 7 | 4.1 (3, 8) | 91 / 9% | 9.8 / 23 | 3% | 10.4 |
+| **4 cards, target 7** | **4.7 (4, 9)** | 93 / 7% | 9.8 / 23 | 4% | 10.4 |
+| 5 cards, target 8 | 5.5 (5, 10) | 92 / 8% | 12.8 / 31 | 11% | 14.2 |
+| 4 cards, target 8 | 6.4 (5, 12) | 94 / 6% | 13 / 31 | 10% | 13.9 |
+
+- **Smaller waves are the cheap lever.** 4-card waves add about 50% more waves while games stay about the same length. Each wave is shorter, and players run dry and re-deal more often. Toppling falls a little, since small hands rarely make big pair or Spade attacks.
+- **A taller target is the expensive lever.** Each extra story adds about one wave, but games get longer and the marathon tail grows (13–19% of 2p games pass 30 rounds at target 9–10).
+- **For about 5 waves** without longer games: 4-card waves at the current targets. **For 6 or more:** 4-card waves plus one more story.
+
+### Measuring length in turns, not waves
+
+Waves count re-deals, so smaller hands add waves without making the game longer. The better measure is **turns per player**: how many times each player acts (the same as "rounds" elsewhere in this document). In waves mode, players with empty hands sit out, so the turns are counted from what players actually did. 10,000 games each:
+
+| | Turns per player, 2p: mean / median / 90th percentile | Total turns, 2p (median) | Turns per player, 4p: mean / median / 90th percentile | Total turns, 4p (median) |
+| --- | ---: | ---: | ---: | ---: |
+| v0, rules as written | 1.6 / 1 / 4 | 1 | 0.3 / 0 / 1 | 1 |
+| v5 | 9.8 / 9 / 16 | 18 | 9.4 / 8 / 19 | 35 |
+| v9, waves | 10.1 / 10 / 16 | 20 | 9.5 / 8 / 19 | 36 |
+| v11, waves + endless deck | 12.1 / 10 / 23 | 20 | 11.0 / 8 / 24 | 36 |
+| v11, 4-card waves | 14.2 / 12 / 28 | 23 | 11.7 / 9 / 25 | 39 |
+| v11, target +1 | 14.5 / 12 / 28 | 23 | 15.5 / 12 / 34 | 49 |
+| v11, 4-card waves, target +1 | 16.8 / 13 / 32 | 27 | 16.3 / 13 / 35 | 52 |
+| v11, target +2 | 18.0 / 14 / 36 | 28 | 19.3 / 14 / 43 | 58 |
+
+- **Waves overstated the gain from smaller hands.** 4-card waves add about 50% more waves, but only 17% more turns in 2p and 6% in 4p.
+- **The target height is the real length dial.** Each extra story adds about 2–3 turns per player in 2p and about 4 in 4p.
+- **The endless deck stretches the tail, not the typical game.** v11's median is the same as v9's (10 turns each in 2p), but the mean and 90th percentile are higher, because the games that would have decked out keep going.
+- **Against the rulebook's 15–20 minutes:** at an assumed 30 seconds per turn, v11's typical 2-player game (about 20 turns) takes about 10 minutes. About 30–40 turns, roughly 15–20 per player, would fill 15–20 minutes. Target +1 or +2 gets there. This assumption should be checked with a stopwatch at a real table.
+
+## v12: tall towers, endless deck
+
+**Rules:** v11, but deal 10 cards and place a Foundation plus two stories, so everyone starts with a 3-story tower and a 7-card first wave like every later wave. A tower needs **10 stories** to win, or you topple an opponent. The discard pile is reshuffled whenever the deck runs out.
+
+| 20,000 games | 2 players | 4 players |
+| --- | ---: | ---: |
+| Seats | 49 / 51% | 25 / 24 / 26 / 25% |
+| Tower / topple (last standing in 4p) | 80 / 20% | 97 / 3% |
+| Deck-out / truce / cannot finish | 0 / 0 / 0% | 0 / 0 / **0.1%** |
+| Turns per player: mean / median / 90th percentile / longest | 20 / 15 / 39 / 174 | 39 / 30 / 80 / 250 |
+| Total turns (median) | 30 | 118 |
+| Waves per game | 4.3 | 8.5 |
+| Lead changes per game | 7.3 | 34 |
+| Winner was behind at some point | 85% | 99.5% |
+| Leader after round 2 goes on to win | 67% (fair 50%) | 34% (fair 25%) |
+
+- **Ties for the shortest tower at the start of a wave are settled by a coin flip.** Giving the tie to the next player in turn order instead quietly favours the second player (v9 and v11: 44–45 / 55%, v12: 48 / 52%).
+- **2 players works well.** Seats are almost exactly even, every game ends with a tower or a topple, and a typical game is about 15 turns each (about 15 minutes at an assumed 30 seconds a turn). There's still a long tail: 1 game in 10 runs past 39 turns each.
+- **4 players: 10 stories is too tall.** A typical game is about 30 turns each (about an hour), 1 in 10 runs past 80, and 0.1% never finish within 1,000 turns. With three opponents, a tower is knocked down long before it reaches 10.
+
+**4-player target** (v12 otherwise; 10,000 games each):
+
+| Target | Turns per player: mean / median / 90th percentile | Total turns (median) | Last standing | Cannot finish |
+| ---: | ---: | ---: | ---: | ---: |
+| 7 | 14.5 / 11 / 31 | 48 | 4.7% | 0% |
+| **8** | **21.2 / 16 / 45** | **68** | 3.0% | **0%** |
+| 9 | 29.9 / 22 / 65 | 94 | 3.1% | 0% |
+| 10 | 38.8 / 29 / 86 | 117 | 2.9% | 0.1% |
+
+**Target 8 for 3–4 players** matches the 2-player game's turns per player (median 16 vs 15), with every game finishing. Target 7 suits a shorter evening. Seats stay at 24–26% in every case.
+
 ## Still worth watching
 
-- **About 1 game in 5 still goes to deck-out.** Deck-out is a fair tie-break, but it's the least exciting way to end. Try the long-siege reshuffle, or a smaller hand limit.
+- **About 1 game in 5 still goes to deck-out.** Deck-out is a fair tie-break, but it's the least exciting way to end. Try the long-game reshuffle, or a smaller hand limit.
 - **In 4-player games players rarely get eliminated** (4.5%), so Spades and Aces mostly slow towers down rather than knock players out.
 - **The rules were tuned against bots.** The bots play consistently and well, but people will bluff, take risks and gang up on the leader. The 8-story target in particular needs a few real playtests.
 - **3-player games were not tested.** The simulator supports them: `node src/simulate.js --players 3 --ruleset v5`.

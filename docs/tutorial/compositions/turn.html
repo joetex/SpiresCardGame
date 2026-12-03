@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F3EEE4; overflow: hidden; font-family: 'Inter', sans-serif; color: #1E2430; }
+
+    .card { position: absolute; width: 6.2em; height: 8.7em; border-radius: 0.6em; background: #fff; border: 1px solid #d6d0c4; box-shadow: 0 0.12em 0.45em rgba(30,36,48,0.22); }
+    .card.red { color: #C62F3A; }
+    .card.black { color: #1B1F2A; }
+    .card .hl { position: absolute; left: -0.45em; top: -0.45em; right: -0.45em; bottom: -0.45em; border: 0.25em solid #F2B705; border-radius: 0.9em; opacity: 0; box-shadow: 0 0 0.8em rgba(242,183,5,0.7); }
+    .card .ix { position: absolute; left: 0.4em; display: flex; align-items: center; gap: 0.12em; font: 700 2em/1 'Outfit', sans-serif; }
+    .card .ix b { font-weight: 700; letter-spacing: -0.04em; }
+    .card .ix svg { width: 0.72em; height: 0.72em; }
+    .card .ix-t { top: 0.3em; }
+    .card .ix-b { bottom: 0.32em; }
+    .card .pip { position: absolute; left: 1.7em; top: 2.75em; width: 2.8em; height: 2.8em; }
+    .card .pip svg { width: 100%; height: 100%; }
+    .card.face .pip { left: 1.45em; top: 2.5em; width: 3.3em; height: 3.3em; border: 0.12em solid currentColor; border-radius: 0.4em; padding: 0.55em; opacity: 0.9; }
+    .card.back { background: #fff; padding: 0.35em; }
+    .card.back .bk { width: 100%; height: 100%; border-radius: 0.35em; background: repeating-linear-gradient(45deg, #3b4a6b 0 0.35em, #50628a 0.35em 0.7em); }
+    .ico { display: inline-block; width: 0.8em; height: 0.8em; vertical-align: -0.06em; }
+    .ico svg { width: 100%; height: 100%; display: block; }
+    .ico.red { color: #C62F3A; } .ico.black { color: #1B1F2A; }
+    .cap { position: absolute; left: 160px; right: 160px; top: 64px; text-align: center; font: 700 58px/1.15 'Outfit', sans-serif; color: #1E2430; }
+    .sub { position: absolute; left: 160px; right: 160px; top: 146px; text-align: center; font: 400 34px/1.3 'Inter', sans-serif; color: #5A5E67; }
+    .sub b { color: #1E2430; }
+    .txt { position: absolute; }
+    .lbl { position: absolute; padding: 10px 20px; border-radius: 14px; background: #1E2430; color: #fff; font: 700 34px/1.1 'Outfit', sans-serif; white-space: nowrap; z-index: 80; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+    .lbl.ok { background: #2F8A4E; } .lbl.bad { background: #C62F3A; } .lbl.A { background: #2C6E9B; } .lbl.B { background: #B3561A; }
+    .lbl .ico.red, .lbl .ico.black { color: #fff; }
+    .mline { position: absolute; left: 520px; width: 880px; text-align: center; z-index: 80; }
+    .mline span { display: inline-block; padding: 10px 22px; border-radius: 14px; color: #fff; font: 700 36px/1.1 'Outfit', sans-serif; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.18); background: #1E2430; }
+    .mline span.ok { background: #2F8A4E; } .mline span.bad { background: #C62F3A; } .mline span.A { background: #2C6E9B; } .mline span.B { background: #B3561A; }
+    .mline .ico.red, .mline .ico.black { color: #fff; }
+    .pname { position: absolute; width: 360px; text-align: center; font: 800 30px/1 'Outfit', sans-serif; letter-spacing: 0.12em; }
+    .pname.A { color: #2C6E9B; } .pname.B { color: #B3561A; }
+    .hcount { position: absolute; width: 240px; text-align: center; font: 800 32px/1 'Outfit', sans-serif; }
+    .hcount.A { color: #2C6E9B; } .hcount.B { color: #B3561A; }
+    .pile { position: absolute; width: 124px; text-align: center; font: 600 20px/1 'Inter', sans-serif; letter-spacing: 0.14em; color: #5A5E67; }
+    .slot { position: absolute; border-radius: 12px; border: 3px dashed #c9c2b4; }
+    .turn { position: absolute; padding: 8px 18px; border-radius: 30px; font: 700 30px/1 'Outfit', sans-serif; color: #fff; z-index: 70; }
+    .turn.A { background: #2C6E9B; } .turn.B { background: #B3561A; }
+    .xmark { position: absolute; font: 900 130px/1 'Outfit', sans-serif; color: #C62F3A; z-index: 90; }
+
+  </style>
+  <div id="root" data-composition-id="turn" data-width="1920" data-height="1080">
+    <div id="turn-cap0" class="cap" data-layout-allow-overlap style=";opacity:0">Your turn</div>
+    <div id="turn-nd" class="txt" data-layout-allow-overlap style="left:0;right:0;top:180px;text-align:center;font:400 44px/1.2 Inter,sans-serif;color:#1E2430;opacity:0">No draw. Take <b>one</b> action:</div>
+    <div id="turn-b1" class="txt" data-layout-allow-overlap style="left:220px;top:300px;width:700px;height:360px;padding:50px;border-radius:28px;background:#fff;box-shadow:0 10px 40px rgba(30,36,48,0.12);opacity:0"><div style="font:900 64px/1 Outfit,sans-serif;letter-spacing:0.06em;margin-bottom:22px">BUILD</div><div style="font:400 40px/1.3 Inter,sans-serif"><b>1–2 cards</b> onto your tower</div></div>
+    <div id="turn-b2" class="txt" data-layout-allow-overlap style="left:1000px;top:300px;width:700px;height:360px;padding:50px;border-radius:28px;background:#fff;box-shadow:0 10px 40px rgba(30,36,48,0.12);opacity:0"><div style="font:900 64px/1 Outfit,sans-serif;letter-spacing:0.06em;margin-bottom:22px">ATTACK</div><div style="font:400 40px/1.3 Inter,sans-serif">with <b>1 card</b> or <b>a pair</b></div></div>
+    <div id="turn-or" class="txt" data-layout-allow-overlap style="left:925px;top:455px;width:70px;text-align:center;font:800 40px/1 Outfit,sans-serif;color:#5A5E67;opacity:0">OR</div>
+    <div id="turn-n" class="txt" data-layout-allow-overlap style="left:160px;right:160px;top:740px;text-align:center;font:400 34px/1.4 Inter,sans-serif;color:#5A5E67;opacity:0">Hold at most 7 cards at the end of your turn.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#turn-cap0',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},0.200);
+    tl.fromTo('#turn-nd',{opacity:0,y:0},{opacity:1,y:0,duration:0.5,ease:'expo.out'},0.600);
+    tl.fromTo('#turn-b1',{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.200);
+    tl.fromTo('#turn-b2',{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.800);
+    tl.fromTo('#turn-or',{opacity:0,y:0},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.600);
+    tl.fromTo('#turn-n',{opacity:0,y:0},{opacity:1,y:0,duration:0.5,ease:'expo.out'},3.000);
+    tl.set({}, {}, 6.55);
+    window.__timelines["turn"] = tl;
+  </script>
+</template>

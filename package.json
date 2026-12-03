@@ -1,7 +1,7 @@
 {
-  "name": "siege-simulator",
+  "name": "spires-simulator",
   "version": "1.0.0",
-  "description": "Monte Carlo simulator for Siege: A Tower Duel Card Game",
+  "description": "Rules and Monte Carlo simulator for Spires: Build High, Knock Them Down, a tower-building card game",
   "type": "module",
   "main": "src/simulate.js",
   "scripts": {
@@ -14,6 +14,10 @@
     "sim:v6": "node src/simulate.js --ruleset v6",
     "sim:v7": "node src/simulate.js --ruleset v7",
     "sim:v8": "node src/simulate.js --ruleset v8",
+    "sim:v9": "node src/simulate.js --ruleset v9",
+    "sim:v10": "node src/simulate.js --ruleset v10",
+    "sim:v11": "node src/simulate.js --ruleset v11",
+    "sim:v12": "node src/simulate.js --ruleset v12",
     "sim:game": "node src/simulate.js --players 2 --games 1 --log",
     "test": "node --test"
   },

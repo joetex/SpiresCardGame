@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F3EEE4; overflow: hidden; font-family: 'Inter', sans-serif; color: #1E2430; }
+
+    .card { position: absolute; width: 6.2em; height: 8.7em; border-radius: 0.6em; background: #fff; border: 1px solid #d6d0c4; box-shadow: 0 0.12em 0.45em rgba(30,36,48,0.22); }
+    .card.red { color: #C62F3A; }
+    .card.black { color: #1B1F2A; }
+    .card .hl { position: absolute; left: -0.45em; top: -0.45em; right: -0.45em; bottom: -0.45em; border: 0.25em solid #F2B705; border-radius: 0.9em; opacity: 0; box-shadow: 0 0 0.8em rgba(242,183,5,0.7); }
+    .card .ix { position: absolute; left: 0.4em; display: flex; align-items: center; gap: 0.12em; font: 700 2em/1 'Outfit', sans-serif; }
+    .card .ix b { font-weight: 700; letter-spacing: -0.04em; }
+    .card .ix svg { width: 0.72em; height: 0.72em; }
+    .card .ix-t { top: 0.3em; }
+    .card .ix-b { bottom: 0.32em; }
+    .card .pip { position: absolute; left: 1.7em; top: 2.75em; width: 2.8em; height: 2.8em; }
+    .card .pip svg { width: 100%; height: 100%; }
+    .card.face .pip { left: 1.45em; top: 2.5em; width: 3.3em; height: 3.3em; border: 0.12em solid currentColor; border-radius: 0.4em; padding: 0.55em; opacity: 0.9; }
+    .card.back { background: #fff; padding: 0.35em; }
+    .card.back .bk { width: 100%; height: 100%; border-radius: 0.35em; background: repeating-linear-gradient(45deg, #3b4a6b 0 0.35em, #50628a 0.35em 0.7em); }
+    .ico { display: inline-block; width: 0.8em; height: 0.8em; vertical-align: -0.06em; }
+    .ico svg { width: 100%; height: 100%; display: block; }
+    .ico.red { color: #C62F3A; } .ico.black { color: #1B1F2A; }
+    .cap { position: absolute; left: 160px; right: 160px; top: 64px; text-align: center; font: 700 58px/1.15 'Outfit', sans-serif; color: #1E2430; }
+    .sub { position: absolute; left: 160px; right: 160px; top: 146px; text-align: center; font: 400 34px/1.3 'Inter', sans-serif; color: #5A5E67; }
+    .sub b { color: #1E2430; }
+    .txt { position: absolute; }
+    .lbl { position: absolute; padding: 10px 20px; border-radius: 14px; background: #1E2430; color: #fff; font: 700 34px/1.1 'Outfit', sans-serif; white-space: nowrap; z-index: 80; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+    .lbl.ok { background: #2F8A4E; } .lbl.bad { background: #C62F3A; } .lbl.A { background: #2C6E9B; } .lbl.B { background: #B3561A; }
+    .lbl .ico.red, .lbl .ico.black { color: #fff; }
+    .mline { position: absolute; left: 520px; width: 880px; text-align: center; z-index: 80; }
+    .mline span { display: inline-block; padding: 10px 22px; border-radius: 14px; color: #fff; font: 700 36px/1.1 'Outfit', sans-serif; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.18); background: #1E2430; }
+    .mline span.ok { background: #2F8A4E; } .mline span.bad { background: #C62F3A; } .mline span.A { background: #2C6E9B; } .mline span.B { background: #B3561A; }
+    .mline .ico.red, .mline .ico.black { color: #fff; }
+    .pname { position: absolute; width: 360px; text-align: center; font: 800 30px/1 'Outfit', sans-serif; letter-spacing: 0.12em; }
+    .pname.A { color: #2C6E9B; } .pname.B { color: #B3561A; }
+    .hcount { position: absolute; width: 240px; text-align: center; font: 800 32px/1 'Outfit', sans-serif; }
+    .hcount.A { color: #2C6E9B; } .hcount.B { color: #B3561A; }
+    .pile { position: absolute; width: 124px; text-align: center; font: 600 20px/1 'Inter', sans-serif; letter-spacing: 0.14em; color: #5A5E67; }
+    .slot { position: absolute; border-radius: 12px; border: 3px dashed #c9c2b4; }
+    .turn { position: absolute; padding: 8px 18px; border-radius: 30px; font: 700 30px/1 'Outfit', sans-serif; color: #fff; z-index: 70; }
+    .turn.A { background: #2C6E9B; } .turn.B { background: #B3561A; }
+    .xmark { position: absolute; font: 900 130px/1 'Outfit', sans-serif; color: #C62F3A; z-index: 90; }
+
+  </style>
+  <div id="root" data-composition-id="attack" data-width="1920" data-height="1080">
+    <div id="attack-A0" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:526px;top:651px;font-size:24px;z-index:10;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>10</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>10</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="attack-A1" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:526px;top:584px;font-size:24px;z-index:11;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>8</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="ix ix-b"><b>8</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div></div>
+    <div id="attack-A2" class="card red face" data-layout-allow-overlap data-layout-allow-occlusion style="left:526px;top:517px;font-size:24px;z-index:12;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>K</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="ix ix-b"><b>K</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div></div>
+    <div id="attack-A3" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:526px;top:450px;font-size:24px;z-index:13;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>5</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="ix ix-b"><b>5</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div></div>
+    <div id="attack-nameA" class="pname A" data-layout-allow-overlap style="left:420px;top:882px;opacity:1">PLAYER A</div>
+    <div id="attack-hA0" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:128px;top:680px;font-size:14px;z-index:5;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hA1" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:162px;top:680px;font-size:14px;z-index:6;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hA2" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:196px;top:680px;font-size:14px;z-index:7;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hA3" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:230px;top:680px;font-size:14px;z-index:8;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hA4" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:264px;top:680px;font-size:14px;z-index:9;opacity:0"><div class="bk"></div></div>
+    <div id="attack-hA5" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:298px;top:680px;font-size:14px;z-index:10;opacity:0"><div class="bk"></div></div>
+    <div id="attack-hA6" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:332px;top:680px;font-size:14px;z-index:11;opacity:0"><div class="bk"></div></div>
+    <div id="attack-hA7" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:366px;top:680px;font-size:14px;z-index:12;opacity:0"><div class="bk"></div></div>
+    <div id="attack-hcA0" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:1">4 cards</div>
+    <div id="attack-hlA" class="pile" data-layout-ignore data-layout-allow-overlap style="left:228px;top:815.8px;opacity:1">HAND</div>
+    <div id="attack-B0" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:1246px;top:651px;font-size:24px;z-index:10;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>9</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="ix ix-b"><b>9</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div></div>
+    <div id="attack-B1" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:1246px;top:584px;font-size:24px;z-index:11;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="attack-B2" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:1246px;top:517px;font-size:24px;z-index:12;opacity:1"><div class="hl"></div><div class="ix ix-t"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="ix ix-b"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div></div>
+    <div id="attack-nameB" class="pname B" data-layout-allow-overlap style="left:1140px;top:882px;opacity:1">PLAYER B</div>
+    <div id="attack-hB0" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1468px;top:680px;font-size:14px;z-index:5;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hB1" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1502px;top:680px;font-size:14px;z-index:6;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hB2" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1536px;top:680px;font-size:14px;z-index:7;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hB3" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1570px;top:680px;font-size:14px;z-index:8;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hB4" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1604px;top:680px;font-size:14px;z-index:9;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hB5" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1638px;top:680px;font-size:14px;z-index:10;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hB6" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1672px;top:680px;font-size:14px;z-index:11;opacity:1"><div class="bk"></div></div>
+    <div id="attack-hB7" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:1706px;top:680px;font-size:14px;z-index:12;opacity:0"><div class="bk"></div></div>
+    <div id="attack-hcB0" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:1">7 cards</div>
+    <div id="attack-hlB" class="pile" data-layout-ignore data-layout-allow-overlap style="left:1568px;top:815.8px;opacity:1">HAND</div>
+    <div class="slot" style="left:972px;top:651px;width:148.8px;height:208.79999999999998px"></div>
+    <div id="attack-draw1" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:803px;top:655px;font-size:24px;z-index:2;opacity:1"><div class="bk"></div></div>
+    <div id="attack-draw2" class="card back" data-layout-allow-overlap data-layout-allow-occlusion style="left:799px;top:651px;font-size:24px;z-index:3;opacity:1"><div class="bk"></div></div>
+    <div id="attack-pl1" class="pile" data-layout-ignore data-layout-allow-overlap style="left:811.4px;top:871.8px;opacity:1">DRAW</div>
+    <div id="attack-pl2" class="pile" data-layout-ignore data-layout-allow-overlap style="left:984.4px;top:871.8px;opacity:1">DISCARD</div>
+    <div id="attack-cap0" class="cap" data-layout-allow-overlap style=";opacity:0">Attack: throw a card at the <b>top</b> story</div>
+    <div id="attack-hcB1" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">6 cards</div>
+    <div id="attack-c7" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:609px;top:379px;font-size:24px;z-index:60;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>7</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="ix ix-b"><b>7</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div></div>
+    <div id="attack-m1" class="mline" data-layout-allow-overlap style="top:280px;opacity:0"><span class="ok">7 ≥ 5 → HIT ✓</span></div>
+    <div id="attack-cap2" class="cap" data-layout-allow-overlap style=";opacity:0">Hit! Both cards are discarded</div>
+    <div id="attack-cap3" class="cap" data-layout-allow-overlap style=";opacity:0">Lower? A <b>miss</b>, card discarded anyway</div>
+    <div id="attack-hcB2" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">5 cards</div>
+    <div id="attack-c4" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:609px;top:446px;font-size:24px;z-index:60;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="attack-m4" class="mline" data-layout-allow-overlap style="top:280px;opacity:0"><span class="bad">4 < 13 → MISS ✗</span></div>
+    <div id="attack-cap5" class="cap" data-layout-allow-overlap style=";opacity:0">A builds a Queen on top</div>
+    <div id="attack-hcA1" class="hcount A" data-layout-allow-overlap style="left:170px;top:630px;opacity:0">3 cards</div>
+    <div id="attack-qc" class="card black face" data-layout-allow-overlap data-layout-allow-occlusion style="left:526px;top:450px;font-size:24px;z-index:13;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>Q</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>Q</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="attack-t6" class="lbl ok" data-layout-allow-overlap style="left:306px;top:456px;opacity:0">12 ≤ 13 ✓</div>
+    <div id="attack-cap7" class="cap" data-layout-allow-overlap style=";opacity:0">A <b>pair</b> counts as its sum</div>
+    <div id="attack-hcB3" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">4 cards</div>
+    <div id="attack-p1" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:579px;top:379px;font-size:24px;z-index:60;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="attack-hcB4" class="hcount B" data-layout-allow-overlap style="left:1510px;top:630px;opacity:0">3 cards</div>
+    <div id="attack-p2" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:649px;top:391px;font-size:24px;z-index:61;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="ix ix-b"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div></div>
+    <div id="attack-m8" class="mline" data-layout-allow-overlap style="top:280px;opacity:0"><span class="ok">6 + 6 = 12 ≥ 12 → HIT ✓</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#attack-cap0',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},0.200);
+    tl.to('#attack-cap0',{opacity:0,duration:0.2,ease:'power2.in'},4.380);
+    tl.to('#attack-hB6',{opacity:0,duration:0.15,ease:'power2.in'},1.000);
+    tl.set('#attack-hcB0',{opacity:0},1.000);
+    tl.fromTo('#attack-hcB1',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},1.000);
+    tl.fromTo('#attack-c7',{opacity:0,x:1063,y:301,rotation:12},{opacity:1,x:0,y:0,rotation:0,duration:0.6,ease:'power3.out',immediateRender:false},1.000);
+    tl.fromTo('#attack-c7 > .hl',{opacity:0},{opacity:1,duration:0.2},1.600);
+    tl.to('#attack-c7 > .hl',{opacity:0,duration:0.2},3.900);
+    tl.fromTo('#attack-A3 > .hl',{opacity:0},{opacity:1,duration:0.2},1.600);
+    tl.to('#attack-A3 > .hl',{opacity:0,duration:0.2},3.900);
+    tl.fromTo('#attack-m1',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},1.800);
+    tl.to('#attack-m1',{opacity:0,duration:0.2,ease:'power2.in'},4.400);
+    tl.to('#attack-A3',{keyframes:[{x:-9,duration:0.05},{x:9,duration:0.07},{x:-6,duration:0.06},{x:0,duration:0.05}]},1.800);
+    tl.fromTo('#attack-cap2',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},4.600);
+    tl.to('#attack-cap2',{opacity:0,duration:0.2,ease:'power2.in'},7.780);
+    tl.set('#attack-A3',{zIndex:20},4.750);
+    tl.to('#attack-A3',{x:446,y:201,rotation:-6,duration:0.6,ease:'power3.inOut'},4.400);
+    tl.set('#attack-c7',{zIndex:21},4.950);
+    tl.to('#attack-c7',{x:363,y:272,rotation:4,duration:0.6,ease:'power3.inOut'},4.600);
+    tl.fromTo('#attack-cap3',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},8.000);
+    tl.to('#attack-cap3',{opacity:0,duration:0.2,ease:'power2.in'},11.780);
+    tl.to('#attack-hB5',{opacity:0,duration:0.15,ease:'power2.in'},8.400);
+    tl.set('#attack-hcB1',{opacity:0},8.400);
+    tl.fromTo('#attack-hcB2',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},8.400);
+    tl.fromTo('#attack-c4',{opacity:0,x:1029,y:234,rotation:12},{opacity:1,x:0,y:0,rotation:0,duration:0.6,ease:'power3.out',immediateRender:false},8.400);
+    tl.fromTo('#attack-c4 > .hl',{opacity:0},{opacity:1,duration:0.2},9.000);
+    tl.to('#attack-c4 > .hl',{opacity:0,duration:0.2},11.000);
+    tl.fromTo('#attack-A2 > .hl',{opacity:0},{opacity:1,duration:0.2},9.000);
+    tl.to('#attack-A2 > .hl',{opacity:0,duration:0.2},11.000);
+    tl.fromTo('#attack-m4',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},9.100);
+    tl.to('#attack-m4',{opacity:0,duration:0.2,ease:'power2.in'},11.600);
+    tl.to('#attack-c4',{keyframes:[{x:-9,duration:0.05},{x:9,duration:0.07},{x:-6,duration:0.06},{x:0,duration:0.05}]},9.100);
+    tl.set('#attack-c4',{zIndex:22},11.350);
+    tl.to('#attack-c4',{x:363,y:205,rotation:-3,duration:0.6,ease:'power3.inOut'},11.000);
+    tl.fromTo('#attack-cap5',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},12.000);
+    tl.to('#attack-cap5',{opacity:0,duration:0.2,ease:'power2.in'},15.180);
+    tl.to('#attack-hA3',{opacity:0,duration:0.15,ease:'power2.in'},12.400);
+    tl.set('#attack-hcA0',{opacity:0},12.400);
+    tl.fromTo('#attack-hcA1',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},12.400);
+    tl.fromTo('#attack-qc',{opacity:0,x:-296,y:230,rotation:-12},{opacity:1,x:0,y:0,rotation:0,duration:0.6,ease:'power3.out',immediateRender:false},12.400);
+    tl.fromTo('#attack-qc > .hl',{opacity:0},{opacity:1,duration:0.2},13.000);
+    tl.to('#attack-qc > .hl',{opacity:0,duration:0.2},15.000);
+    tl.fromTo('#attack-t6',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},13.100);
+    tl.to('#attack-t6',{opacity:0,duration:0.2,ease:'power2.in'},15.000);
+    tl.fromTo('#attack-cap7',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},15.400);
+    tl.to('#attack-hB4',{opacity:0,duration:0.15,ease:'power2.in'},15.800);
+    tl.set('#attack-hcB2',{opacity:0},15.800);
+    tl.fromTo('#attack-hcB3',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},15.800);
+    tl.fromTo('#attack-p1',{opacity:0,x:1025,y:301,rotation:12},{opacity:1,x:0,y:0,rotation:0,duration:0.6,ease:'power3.out',immediateRender:false},15.800);
+    tl.to('#attack-hB3',{opacity:0,duration:0.15,ease:'power2.in'},15.950);
+    tl.set('#attack-hcB3',{opacity:0},15.950);
+    tl.fromTo('#attack-hcB4',{opacity:0,scale:0.8},{opacity:1,scale:1,duration:0.15,ease:'power2.out'},15.950);
+    tl.fromTo('#attack-p2',{opacity:0,x:921,y:289,rotation:12},{opacity:1,x:0,y:0,rotation:0,duration:0.6,ease:'power3.out',immediateRender:false},15.950);
+    tl.fromTo('#attack-p1 > .hl',{opacity:0},{opacity:1,duration:0.2},16.600);
+    tl.to('#attack-p1 > .hl',{opacity:0,duration:0.2},19.400);
+    tl.fromTo('#attack-p2 > .hl',{opacity:0},{opacity:1,duration:0.2},16.600);
+    tl.to('#attack-p2 > .hl',{opacity:0,duration:0.2},19.400);
+    tl.fromTo('#attack-qc > .hl',{opacity:0},{opacity:1,duration:0.2},16.600);
+    tl.to('#attack-qc > .hl',{opacity:0,duration:0.2},19.400);
+    tl.fromTo('#attack-m8',{opacity:0,scale:0.6},{opacity:1,scale:1,duration:0.4,ease:'back.out(2)'},16.800);
+    tl.to('#attack-m8',{opacity:0,duration:0.2,ease:'power2.in'},22.200);
+    tl.to('#attack-qc',{keyframes:[{x:-9,duration:0.05},{x:9,duration:0.07},{x:-6,duration:0.06},{x:0,duration:0.05}]},16.800);
+    tl.set('#attack-qc',{zIndex:23},19.950);
+    tl.to('#attack-qc',{x:446,y:201,rotation:-5,duration:0.6,ease:'power3.inOut'},19.600);
+    tl.set('#attack-p1',{zIndex:24},20.150);
+    tl.to('#attack-p1',{x:393,y:272,rotation:6,duration:0.6,ease:'power3.inOut'},19.800);
+    tl.set('#attack-p2',{zIndex:25},20.350);
+    tl.to('#attack-p2',{x:323,y:260,rotation:-2,duration:0.6,ease:'power3.inOut'},20.000);
+    tl.set({}, {}, 23.95);
+    window.__timelines["attack"] = tl;
+  </script>
+</template>

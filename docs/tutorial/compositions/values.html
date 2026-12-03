@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F3EEE4; overflow: hidden; font-family: 'Inter', sans-serif; color: #1E2430; }
+
+    .card { position: absolute; width: 6.2em; height: 8.7em; border-radius: 0.6em; background: #fff; border: 1px solid #d6d0c4; box-shadow: 0 0.12em 0.45em rgba(30,36,48,0.22); }
+    .card.red { color: #C62F3A; }
+    .card.black { color: #1B1F2A; }
+    .card .hl { position: absolute; left: -0.45em; top: -0.45em; right: -0.45em; bottom: -0.45em; border: 0.25em solid #F2B705; border-radius: 0.9em; opacity: 0; box-shadow: 0 0 0.8em rgba(242,183,5,0.7); }
+    .card .ix { position: absolute; left: 0.4em; display: flex; align-items: center; gap: 0.12em; font: 700 2em/1 'Outfit', sans-serif; }
+    .card .ix b { font-weight: 700; letter-spacing: -0.04em; }
+    .card .ix svg { width: 0.72em; height: 0.72em; }
+    .card .ix-t { top: 0.3em; }
+    .card .ix-b { bottom: 0.32em; }
+    .card .pip { position: absolute; left: 1.7em; top: 2.75em; width: 2.8em; height: 2.8em; }
+    .card .pip svg { width: 100%; height: 100%; }
+    .card.face .pip { left: 1.45em; top: 2.5em; width: 3.3em; height: 3.3em; border: 0.12em solid currentColor; border-radius: 0.4em; padding: 0.55em; opacity: 0.9; }
+    .card.back { background: #fff; padding: 0.35em; }
+    .card.back .bk { width: 100%; height: 100%; border-radius: 0.35em; background: repeating-linear-gradient(45deg, #3b4a6b 0 0.35em, #50628a 0.35em 0.7em); }
+    .ico { display: inline-block; width: 0.8em; height: 0.8em; vertical-align: -0.06em; }
+    .ico svg { width: 100%; height: 100%; display: block; }
+    .ico.red { color: #C62F3A; } .ico.black { color: #1B1F2A; }
+    .cap { position: absolute; left: 160px; right: 160px; top: 64px; text-align: center; font: 700 58px/1.15 'Outfit', sans-serif; color: #1E2430; }
+    .sub { position: absolute; left: 160px; right: 160px; top: 146px; text-align: center; font: 400 34px/1.3 'Inter', sans-serif; color: #5A5E67; }
+    .sub b { color: #1E2430; }
+    .txt { position: absolute; }
+    .lbl { position: absolute; padding: 10px 20px; border-radius: 14px; background: #1E2430; color: #fff; font: 700 34px/1.1 'Outfit', sans-serif; white-space: nowrap; z-index: 80; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+    .lbl.ok { background: #2F8A4E; } .lbl.bad { background: #C62F3A; } .lbl.A { background: #2C6E9B; } .lbl.B { background: #B3561A; }
+    .lbl .ico.red, .lbl .ico.black { color: #fff; }
+    .mline { position: absolute; left: 520px; width: 880px; text-align: center; z-index: 80; }
+    .mline span { display: inline-block; padding: 10px 22px; border-radius: 14px; color: #fff; font: 700 36px/1.1 'Outfit', sans-serif; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,0.18); background: #1E2430; }
+    .mline span.ok { background: #2F8A4E; } .mline span.bad { background: #C62F3A; } .mline span.A { background: #2C6E9B; } .mline span.B { background: #B3561A; }
+    .mline .ico.red, .mline .ico.black { color: #fff; }
+    .pname { position: absolute; width: 360px; text-align: center; font: 800 30px/1 'Outfit', sans-serif; letter-spacing: 0.12em; }
+    .pname.A { color: #2C6E9B; } .pname.B { color: #B3561A; }
+    .hcount { position: absolute; width: 240px; text-align: center; font: 800 32px/1 'Outfit', sans-serif; }
+    .hcount.A { color: #2C6E9B; } .hcount.B { color: #B3561A; }
+    .pile { position: absolute; width: 124px; text-align: center; font: 600 20px/1 'Inter', sans-serif; letter-spacing: 0.14em; color: #5A5E67; }
+    .slot { position: absolute; border-radius: 12px; border: 3px dashed #c9c2b4; }
+    .turn { position: absolute; padding: 8px 18px; border-radius: 30px; font: 700 30px/1 'Outfit', sans-serif; color: #fff; z-index: 70; }
+    .turn.A { background: #2C6E9B; } .turn.B { background: #B3561A; }
+    .xmark { position: absolute; font: 900 130px/1 'Outfit', sans-serif; color: #C62F3A; z-index: 90; }
+
+  </style>
+  <div id="root" data-composition-id="values" data-width="1920" data-height="1080">
+    <div id="values-cap0" class="cap" data-layout-allow-overlap style=";opacity:0">Each card is worth its number</div>
+    <div id="values-v0" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:151px;top:380px;font-size:18px;z-index:10;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>A</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="ix ix-b"><b>A</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div></div>
+    <div id="values-n0" class="txt" data-layout-allow-overlap style="left:151px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">1</div>
+    <div id="values-v1" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:277px;top:380px;font-size:18px;z-index:11;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>2</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="ix ix-b"><b>2</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div></div>
+    <div id="values-n1" class="txt" data-layout-allow-overlap style="left:277px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">2</div>
+    <div id="values-v2" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:402px;top:380px;font-size:18px;z-index:12;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>3</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>3</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="values-n2" class="txt" data-layout-allow-overlap style="left:402px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">3</div>
+    <div id="values-v3" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:528px;top:380px;font-size:18px;z-index:13;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="ix ix-b"><b>4</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div></div>
+    <div id="values-n3" class="txt" data-layout-allow-overlap style="left:528px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">4</div>
+    <div id="values-v4" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:653px;top:380px;font-size:18px;z-index:14;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>5</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="ix ix-b"><b>5</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div></div>
+    <div id="values-n4" class="txt" data-layout-allow-overlap style="left:653px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">5</div>
+    <div id="values-v5" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:779px;top:380px;font-size:18px;z-index:15;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="ix ix-b"><b>6</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div></div>
+    <div id="values-n5" class="txt" data-layout-allow-overlap style="left:779px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">6</div>
+    <div id="values-v6" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:905px;top:380px;font-size:18px;z-index:16;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>7</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>7</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="values-n6" class="txt" data-layout-allow-overlap style="left:905px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">7</div>
+    <div id="values-v7" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:1030px;top:380px;font-size:18px;z-index:17;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>8</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="ix ix-b"><b>8</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div></div>
+    <div id="values-n7" class="txt" data-layout-allow-overlap style="left:1030px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">8</div>
+    <div id="values-v8" class="card black" data-layout-allow-overlap data-layout-allow-occlusion style="left:1156px;top:380px;font-size:18px;z-index:18;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>9</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="ix ix-b"><b>9</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div></div>
+    <div id="values-n8" class="txt" data-layout-allow-overlap style="left:1156px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">9</div>
+    <div id="values-v9" class="card red" data-layout-allow-overlap data-layout-allow-occlusion style="left:1281px;top:380px;font-size:18px;z-index:19;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>10</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div><div class="ix ix-b"><b>10</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 90 C20 66 5 49 5 31 C5 15 17 6 30 6 C40 6 47 12 50 20 C53 12 60 6 70 6 C83 6 95 15 95 31 C95 49 80 66 50 90Z"/></svg></div></div>
+    <div id="values-n9" class="txt" data-layout-allow-overlap style="left:1281px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">10</div>
+    <div id="values-v10" class="card black face" data-layout-allow-overlap data-layout-allow-occlusion style="left:1407px;top:380px;font-size:18px;z-index:20;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>J</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div><div class="ix ix-b"><b>J</b><svg viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="27" r="19"/><circle cx="27" cy="58" r="19"/><circle cx="73" cy="58" r="19"/><path d="M45 50 L55 50 C55 76 60 88 67 96 L33 96 C40 88 45 76 45 50Z"/></svg></div></div>
+    <div id="values-n10" class="txt" data-layout-allow-overlap style="left:1407px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">11</div>
+    <div id="values-v11" class="card red face" data-layout-allow-overlap data-layout-allow-occlusion style="left:1533px;top:380px;font-size:18px;z-index:21;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>Q</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div><div class="ix ix-b"><b>Q</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 3 L87 50 L50 97 L13 50Z"/></svg></div></div>
+    <div id="values-n11" class="txt" data-layout-allow-overlap style="left:1533px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">12</div>
+    <div id="values-v12" class="card black face" data-layout-allow-overlap data-layout-allow-occlusion style="left:1658px;top:380px;font-size:18px;z-index:22;opacity:0"><div class="hl"></div><div class="ix ix-t"><b>K</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="pip"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div><div class="ix ix-b"><b>K</b><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 4 C36 24 8 40 8 60 C8 74 19 82 30 82 C38 82 44 78 47 73 C46 83 42 90 34 96 L66 96 C58 90 54 83 53 73 C56 78 62 82 70 82 C81 82 92 74 92 60 C92 40 64 24 50 4Z"/></svg></div></div>
+    <div id="values-n12" class="txt" data-layout-allow-overlap style="left:1658px;top:560.6px;width:111.60000000000001px;text-align:center;font:800 56px/1 Outfit,sans-serif;color:#1E2430;opacity:0">13</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#values-cap0',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.25,ease:'power2.out'},0.200);
+    tl.fromTo('#values-v0',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},0.600);
+    tl.fromTo('#values-n0',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.800);
+    tl.fromTo('#values-v1',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},0.700);
+    tl.fromTo('#values-n1',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},1.900);
+    tl.fromTo('#values-v2',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},0.800);
+    tl.fromTo('#values-n2',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.000);
+    tl.fromTo('#values-v3',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},0.900);
+    tl.fromTo('#values-n3',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.100);
+    tl.fromTo('#values-v4',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},1.000);
+    tl.fromTo('#values-n4',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.200);
+    tl.fromTo('#values-v5',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},1.100);
+    tl.fromTo('#values-n5',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.300);
+    tl.fromTo('#values-v6',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},1.200);
+    tl.fromTo('#values-n6',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.400);
+    tl.fromTo('#values-v7',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},1.300);
+    tl.fromTo('#values-n7',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.500);
+    tl.fromTo('#values-v8',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},1.400);
+    tl.fromTo('#values-n8',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.600);
+    tl.fromTo('#values-v9',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},1.500);
+    tl.fromTo('#values-n9',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.700);
+    tl.fromTo('#values-v10',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},1.600);
+    tl.fromTo('#values-n10',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.800);
+    tl.fromTo('#values-v11',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},1.700);
+    tl.fromTo('#values-n11',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},2.900);
+    tl.fromTo('#values-v12',{opacity:0,x:0,y:-60,rotation:0},{opacity:1,x:0,y:0,rotation:0,duration:0.45,ease:'power3.out',immediateRender:false},1.800);
+    tl.fromTo('#values-n12',{opacity:0,y:14},{opacity:1,y:0,duration:0.5,ease:'expo.out'},3.000);
+    tl.fromTo('#values-v0 > .hl',{opacity:0},{opacity:1,duration:0.2},3.400);
+    tl.to('#values-v0 > .hl',{opacity:0,duration:0.2},5.600);
+    tl.fromTo('#values-v10 > .hl',{opacity:0},{opacity:1,duration:0.2},3.400);
+    tl.to('#values-v10 > .hl',{opacity:0,duration:0.2},5.600);
+    tl.fromTo('#values-v11 > .hl',{opacity:0},{opacity:1,duration:0.2},3.400);
+    tl.to('#values-v11 > .hl',{opacity:0,duration:0.2},5.600);
+    tl.fromTo('#values-v12 > .hl',{opacity:0},{opacity:1,duration:0.2},3.400);
+    tl.to('#values-v12 > .hl',{opacity:0,duration:0.2},5.600);
+    tl.set({}, {}, 6.45);
+    window.__timelines["values"] = tl;
+  </script>
+</template>
